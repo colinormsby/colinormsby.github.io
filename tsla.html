@@ -3,1668 +3,1777 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tesla (TSLA) Equity Research | Q1 2026 Analysis</title>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>TSLA — Tesla Equity Research · Q1 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --bg-primary: #0a0a0a;
-            --bg-secondary: #1a1a1a;
-            --bg-tertiary: #252525;
-            --accent: #E31937;
-            --accent-dark: #b80c2a;
-            --text-primary: #ffffff;
-            --text-secondary: #e0e0e0;
-            --text-tertiary: #b0b0b0;
-            --border: #2a2a2a;
-            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-            --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+            /* Deep dark navy-indigo base — like sunnypatel.net */
+            --bg-0:    #05050f;
+            --bg-1:    #08081a;
+            --bg-2:    #0c0c22;
+            --bg-3:    #101030;
+            --card:    rgba(255,255,255,0.035);
+            --card-h:  rgba(255,255,255,0.055);
+            --border:  rgba(255,255,255,0.06);
+            --border2: rgba(255,255,255,0.12);
+
+            /* Tesla red accent — vivid */
+            --red:      #ff1f3a;
+            --red-b:    #ff4d63;
+            --red-glow: rgba(255,31,58,0.35);
+            --red-dim:  rgba(255,31,58,0.08);
+
+            /* Green for positives */
+            --green:   #00d46a;
+            --green-d: rgba(0,212,106,0.12);
+            --amber:   #f5a623;
+
+            /* Text layers */
+            --text:    #f0f0f8;
+            --muted:   #7878a0;
+            --dim:     #40405a;
+
+            /* Fonts */
+            --sans: 'Space Grotesk', sans-serif;
+            --body: 'Inter', sans-serif;
+            --mono: 'JetBrains Mono', monospace;
         }
 
         html {
-            background: var(--bg-primary);
+            background: var(--bg-0);
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            color: var(--text-primary);
-            background: var(--bg-primary);
+            font-family: var(--body);
+            color: var(--text);
+            background: var(--bg-0);
             line-height: 1.6;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
-            }
+        /* ── ANIMATED WAVE BACKGROUND ─────────────────────────────────── */
+        .wave-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.55;
         }
 
-        /* Navigation */
+        /* Grain overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* All page content sits above canvas */
+        nav, main, footer, section { position: relative; z-index: 10; }
+
+        /* ── NAV ──────────────────────────────────────────────────────── */
         nav {
             position: sticky;
             top: 0;
-            z-index: 100;
-            backdrop-filter: blur(12px);
-            background: rgba(10, 10, 10, 0.8);
+            z-index: 200;
+            backdrop-filter: blur(24px) saturate(1.5);
+            -webkit-backdrop-filter: blur(24px) saturate(1.5);
+            background: rgba(5,5,15,0.85);
             border-bottom: 1px solid var(--border);
-            padding: 16px 32px;
         }
 
-        nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1600px;
+        .nav-inner {
+            max-width: 1400px;
             margin: 0 auto;
+            padding: 0 48px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
-        nav-left {
+        .nav-brand {
             display: flex;
-            align-items: baseline;
-            gap: 8px;
+            align-items: center;
+            gap: 0;
         }
 
         .nav-ticker {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: var(--sans);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--red);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            padding-right: 18px;
+            border-right: 1px solid var(--border2);
+        }
+
+        .nav-label {
+            padding-left: 18px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: 0.3px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        #nav-price {
+            font-family: var(--mono);
             font-size: 20px;
             font-weight: 700;
-            color: var(--accent);
-            letter-spacing: 2px;
+            color: var(--text);
+            letter-spacing: -0.5px;
         }
 
-        .nav-company {
-            font-size: 16px;
-            color: var(--text-secondary);
-            font-weight: 500;
-        }
-
-        nav-right {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .price-badge {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 4px;
-        }
-
-        .current-price {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .price-change {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 3px 8px;
-            border-radius: 4px;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border);
-        }
-
-        .price-change.positive {
-            color: #10b981;
-            border-color: rgba(16, 185, 129, 0.2);
-        }
-
-        .price-change.negative {
-            color: #ef4444;
-            border-color: rgba(239, 68, 68, 0.2);
-        }
-
-        .live-indicator {
-            display: flex;
-            align-items: center;
-            gap: 6px;
+        #nav-chg {
+            font-family: var(--mono);
             font-size: 11px;
-            font-weight: 600;
-            color: var(--text-tertiary);
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        #nav-chg.up { background: rgba(0,212,106,0.1); color: var(--green); border: 1px solid rgba(0,212,106,0.2); }
+        #nav-chg.dn { background: rgba(255,31,58,0.1); color: var(--red-b); border: 1px solid rgba(255,31,58,0.22); }
+
+        .live-pill {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            background: var(--card);
+            border: 1px solid var(--border2);
+            border-radius: 100px;
         }
 
         .live-dot {
-            width: 6px;
-            height: 6px;
+            width: 6px; height: 6px;
             border-radius: 50%;
-            background: #9ca3af;
-            animation: pulse-grey 2s infinite;
+            background: var(--green);
+            animation: blink 2s ease-in-out infinite;
+        }
+        .live-dot.off { background: var(--dim); animation: none; }
+
+        .live-txt {
+            font-family: var(--mono);
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--muted);
+            letter-spacing: 2px;
         }
 
-        .live-dot.active {
-            background: #10b981;
-            animation: pulse-green 2s infinite;
-        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 
-        @keyframes pulse-green {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.6; }
-        }
-
-        @keyframes pulse-grey {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 0.3; }
-        }
-
-        /* Container & spacing */
-        .container {
-            max-width: 1600px;
+        /* ── LAYOUT ───────────────────────────────────────────────────── */
+        .wrap {
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 0 32px;
+            padding: 0 48px;
         }
 
         section {
             padding: 80px 0;
+            border-bottom: 1px solid var(--border);
         }
+        section:last-of-type { border-bottom: none; }
 
-        /* Hero Section */
-        .hero {
-            padding: 60px 0 80px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.4fr;
-            gap: 80px;
-            align-items: center;
-        }
-
-        .hero-left {
-            display: flex;
-            flex-direction: column;
-            gap: 32px;
-        }
-
-        .hero-headline {
-            font-size: 48px;
-            font-weight: 800;
-            line-height: 1.1;
-            color: var(--text-primary);
-            opacity: 1;
-            transform: translateY(0);
-            transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
-        }
-
-        .hero-headline @starting-style {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        .hero-subline {
-            font-size: 18px;
-            color: var(--text-secondary);
-            line-height: 1.5;
-            max-width: 520px;
-            opacity: 1;
-            transform: translateY(0);
-            transition: opacity 500ms var(--ease-out) 100ms, transform 500ms var(--ease-out) 100ms;
-        }
-
-        .hero-subline @starting-style {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        .stat-chips {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .stat-chip {
+        /* ── SECTION HEADER ───────────────────────────────────────────── */
+        .sec-head {
             display: flex;
             align-items: baseline;
-            gap: 12px;
-            padding: 12px 16px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            opacity: 1;
-            transform: translateY(0);
-            transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out), border-color 300ms var(--ease-in-out);
-
-            @media (hover: hover) and (pointer: fine) {
-                &:hover {
-                    border-color: var(--accent);
-                }
-            }
-        }
-
-        .stat-chip:nth-child(1) { transition-delay: 200ms; }
-        .stat-chip:nth-child(2) { transition-delay: 250ms; }
-        .stat-chip:nth-child(3) { transition-delay: 300ms; }
-        .stat-chip:nth-child(4) { transition-delay: 350ms; }
-        .stat-chip:nth-child(5) { transition-delay: 400ms; }
-
-        .stat-chip @starting-style {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-
-        .stat-label {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-tertiary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            min-width: 80px;
-        }
-
-        .stat-value {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--accent);
-        }
-
-        /* Hero Visual - Abstract Tesla Grid */
-        .hero-visual {
-            position: relative;
-            width: 100%;
-            height: 400px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-            opacity: 1;
-            transform: translateY(0);
-            transition: opacity 600ms var(--ease-out) 150ms, transform 600ms var(--ease-out) 150ms;
-        }
-
-        .hero-visual @starting-style {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        .hero-visual svg {
-            width: 100%;
-            height: 100%;
-        }
-
-        /* HUD Grid - 8 cells */
-        .hud-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-            margin-top: 0;
-        }
-
-        .hud-cell {
-            padding: 24px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            opacity: 1;
-            transform: translateY(0);
-            transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out), border-color 300ms var(--ease-in-out);
-
-            @media (hover: hover) and (pointer: fine) {
-                &:hover {
-                    border-color: var(--accent);
-                    transform: translateY(-2px);
-                }
-            }
-        }
-
-        .hud-cell:nth-child(1) { transition-delay: 50ms; }
-        .hud-cell:nth-child(2) { transition-delay: 100ms; }
-        .hud-cell:nth-child(3) { transition-delay: 150ms; }
-        .hud-cell:nth-child(4) { transition-delay: 200ms; }
-        .hud-cell:nth-child(5) { transition-delay: 250ms; }
-        .hud-cell:nth-child(6) { transition-delay: 300ms; }
-        .hud-cell:nth-child(7) { transition-delay: 350ms; }
-        .hud-cell:nth-child(8) { transition-delay: 400ms; }
-
-        .hud-cell @starting-style {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-
-        .hud-label {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-tertiary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .hud-value {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .hud-unit {
-            font-size: 12px;
-            color: var(--text-tertiary);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        /* Business Segments */
-        .segments-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.6fr;
-            gap: 48px;
-        }
-
-        .segment-card {
-            padding: 32px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            display: flex;
-            flex-direction: column;
             gap: 16px;
-            opacity: 1;
-            transform: translateY(0);
-            transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out), border-color 300ms var(--ease-in-out);
-
-            @media (hover: hover) and (pointer: fine) {
-                &:hover {
-                    border-color: var(--accent);
-                    transform: translateY(-2px);
-                }
-            }
+            margin-bottom: 44px;
         }
 
-        .segment-card:nth-child(1) { transition-delay: 50ms; }
-        .segment-card:nth-child(2) { transition-delay: 100ms; }
-
-        .segment-card @starting-style {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-
-        .segment-name {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--accent);
-        }
-
-        .segment-metric {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            padding: 8px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .segment-metric:last-child {
-            border-bottom: none;
-        }
-
-        .metric-label {
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
-
-        .metric-value {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .segment-description {
-            font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        /* Financial Snapshot */
-        .financial-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 32px;
-        }
-
-        .financial-card {
-            padding: 28px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            opacity: 1;
-            transform: translateY(0);
-            transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out), border-color 300ms var(--ease-in-out);
-
-            @media (hover: hover) and (pointer: fine) {
-                &:hover {
-                    border-color: var(--accent);
-                    transform: translateY(-2px);
-                }
-            }
-        }
-
-        .financial-card:nth-child(1) { transition-delay: 50ms; }
-        .financial-card:nth-child(2) { transition-delay: 100ms; }
-        .financial-card:nth-child(3) { transition-delay: 150ms; }
-
-        .financial-card @starting-style {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-
-        .financial-title {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-tertiary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 16px;
-        }
-
-        .financial-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            font-size: 13px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .financial-row:last-child {
-            border-bottom: none;
-        }
-
-        .financial-label {
-            color: var(--text-secondary);
-        }
-
-        .financial-amount {
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        /* Valuation Scenarios */
-        .scenario-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.6fr 1fr;
-            gap: 32px;
-        }
-
-        .scenario-card {
-            padding: 32px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            opacity: 1;
-            transform: translateY(0);
-            transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out), border-color 300ms var(--ease-in-out);
-
-            @media (hover: hover) and (pointer: fine) {
-                &:hover {
-                    border-color: var(--accent);
-                    border-color: var(--accent-dark);
-                }
-            }
-        }
-
-        .scenario-card:nth-child(1) { transition-delay: 50ms; }
-        .scenario-card:nth-child(2) { transition-delay: 100ms; }
-        .scenario-card:nth-child(3) { transition-delay: 150ms; }
-
-        .scenario-card @starting-style {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-
-        .scenario-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .scenario-title.bear {
-            color: #ef4444;
-        }
-
-        .scenario-title.base {
-            color: var(--accent);
-        }
-
-        .scenario-title.bull {
-            color: #10b981;
-        }
-
-        .scenario-line {
-            display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-            padding: 8px 0;
-            color: var(--text-secondary);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .scenario-line:last-child {
-            border-bottom: none;
-        }
-
-        .scenario-label {
-            color: var(--text-tertiary);
-        }
-
-        .scenario-amount {
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .scenario-implied {
-            padding-top: 12px;
-            margin-top: 12px;
-            border-top: 2px solid var(--border);
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .scenario-arrow {
-            color: var(--text-tertiary);
-            font-size: 10px;
-            margin: 0 4px;
-        }
-
-        .upside {
-            margin-top: 8px;
-            font-size: 14px;
-            font-weight: 700;
-            padding: 8px;
-            border-radius: 4px;
-            background: var(--bg-tertiary);
-        }
-
-        .upside.positive {
-            color: #10b981;
-            border: 1px solid rgba(16, 185, 129, 0.2);
-        }
-
-        .upside.negative {
-            color: #ef4444;
-            border: 1px solid rgba(239, 68, 68, 0.2);
-        }
-
-        /* Risk Matrix */
-        .risk-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            overflow: hidden;
-        }
-
-        .risk-table th,
-        .risk-table td {
-            padding: 16px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-            font-size: 13px;
-        }
-
-        .risk-table th {
-            background: var(--bg-tertiary);
-            font-weight: 700;
-            color: var(--text-primary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .risk-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .risk-title {
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .severity-badge {
-            display: inline-block;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-weight: 600;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .severity-high {
-            background: rgba(239, 68, 68, 0.1);
-            color: #ef4444;
-            border: 1px solid rgba(239, 68, 68, 0.2);
-        }
-
-        .severity-medium {
-            background: rgba(245, 158, 11, 0.1);
-            color: #f59e0b;
-            border: 1px solid rgba(245, 158, 11, 0.2);
-        }
-
-        .severity-low {
-            background: rgba(16, 185, 129, 0.1);
-            color: #10b981;
-            border: 1px solid rgba(16, 185, 129, 0.2);
-        }
-
-        .risk-desc {
-            color: var(--text-secondary);
-            font-size: 12px;
-        }
-
-        /* Catalysts */
-        .catalyst-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-
-        .catalyst-item {
-            padding: 24px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            border-left: 4px solid var(--accent);
-            opacity: 1;
-            transform: translateY(0);
-            transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out), border-color 300ms var(--ease-in-out);
-
-            @media (hover: hover) and (pointer: fine) {
-                &:hover {
-                    border-color: var(--accent);
-                    transform: translateY(-2px);
-                }
-            }
-        }
-
-        .catalyst-item:nth-child(n) { transition-delay: calc(50ms * var(--index, 1)); }
-
-        .catalyst-item @starting-style {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-
-        .catalyst-date {
+        .sec-n {
+            font-family: var(--mono);
             font-size: 11px;
             font-weight: 700;
-            color: var(--text-tertiary);
-            text-transform: uppercase;
+            color: var(--red);
             letter-spacing: 1px;
-            margin-bottom: 8px;
+            flex-shrink: 0;
         }
 
-        .catalyst-title {
-            font-size: 16px;
+        .sec-t {
+            font-family: var(--sans);
+            font-size: 22px;
             font-weight: 700;
-            color: var(--text-primary);
+            color: var(--text);
+            letter-spacing: -0.4px;
+            flex-shrink: 0;
+        }
+
+        .sec-rule {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .sec-meta {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--dim);
+            letter-spacing: 1.5px;
+            flex-shrink: 0;
+        }
+
+        /* ══════════════════════════════════════════════════════════════
+           HERO — sunnypatel aesthetic: dramatic, full-bleed, bold type
+        ══════════════════════════════════════════════════════════════ */
+        #hero {
+            min-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 0 40px;
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .hero-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 48px;
+            width: 100%;
+        }
+
+        /* eyebrow label */
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--red);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.1s forwards;
+        }
+
+        .eyebrow-line {
+            display: block;
+            width: 32px;
+            height: 1px;
+            background: var(--red);
+        }
+
+        /* MASSIVE headline */
+        .hero-h1 {
+            font-family: var(--sans);
+            font-size: clamp(72px, 10vw, 148px);
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: -5px;
+            color: var(--text);
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.2s forwards;
+        }
+
+        .hero-h1 .accent {
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(255,255,255,0.25);
+            display: block;
+        }
+
+        .hero-h1 .red-word {
+            color: var(--red);
+            display: block;
+        }
+
+        /* sub-headline */
+        .hero-sub {
+            font-family: var(--sans);
+            font-size: clamp(18px, 2.5vw, 28px);
+            font-weight: 300;
+            color: var(--muted);
+            letter-spacing: -0.5px;
+            margin-bottom: 56px;
+            max-width: 680px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.35s forwards;
+        }
+
+        .hero-sub strong { color: var(--text); font-weight: 600; }
+
+        /* hero bottom row: stats + chart */
+        .hero-bottom {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 40px;
+            align-items: end;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.5s forwards;
+        }
+
+        /* KPI pills */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .kpi-pill {
+            background: var(--card);
+            border: 1px solid var(--border2);
+            border-radius: 12px;
+            padding: 16px 18px;
+            transition: background 200ms, border-color 200ms, transform 200ms;
+            cursor: default;
+        }
+        .kpi-pill:hover {
+            background: var(--card-h);
+            border-color: rgba(255,255,255,0.16);
+            transform: translateY(-2px);
+        }
+        .kpi-pill:nth-child(1) { grid-column: 1 / -1; }
+
+        .kpi-label {
+            font-family: var(--mono);
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
             margin-bottom: 6px;
         }
 
-        .catalyst-description {
-            font-size: 13px;
-            color: var(--text-secondary);
-            line-height: 1.5;
-        }
-
-        /* Sources & Verification */
-        .sources-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            margin-bottom: 48px;
-        }
-
-        .source-item {
-            padding: 12px 16px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            font-size: 12px;
-        }
-
-        .source-number {
+        .kpi-val {
+            font-family: var(--sans);
+            font-size: 26px;
             font-weight: 700;
-            color: var(--accent);
-            margin-right: 8px;
+            color: var(--red);
+            letter-spacing: -1px;
+            line-height: 1;
         }
 
-        .source-text {
-            color: var(--text-secondary);
-        }
-
-        .source-url {
-            color: var(--accent);
-            text-decoration: none;
-            word-break: break-all;
-        }
-
-        .source-url:hover {
-            text-decoration: underline;
-        }
-
-        .verification-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            overflow: hidden;
-            font-size: 12px;
-            margin-top: 32px;
-        }
-
-        .verification-table th,
-        .verification-table td {
-            padding: 12px 16px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .verification-table th {
-            background: var(--bg-tertiary);
-            font-weight: 700;
-            color: var(--text-primary);
-            text-transform: uppercase;
+        .kpi-sub {
+            font-family: var(--mono);
+            font-size: 9px;
+            color: var(--dim);
+            margin-top: 4px;
             letter-spacing: 0.5px;
         }
 
-        .verification-table tr:last-child td {
-            border-bottom: none;
+        /* Full-width price chart */
+        .hero-chart-panel {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--border2);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
         }
 
-        .verification-field {
-            font-weight: 600;
-            color: var(--text-primary);
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 22px 0;
         }
 
-        .verification-value {
-            color: var(--text-secondary);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .verification-source {
-            color: var(--accent);
-            text-decoration: none;
-            font-size: 11px;
-        }
-
-        .verification-period {
-            color: var(--text-tertiary);
-            font-size: 11px;
-        }
-
-        .verification-check {
-            color: #10b981;
+        .panel-title {
+            font-family: var(--mono);
+            font-size: 9px;
             font-weight: 700;
+            color: var(--muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
-        /* Typography sections */
-        h2 {
-            font-size: 32px;
-            font-weight: 800;
-            margin-bottom: 40px;
-            color: var(--text-primary);
+        .panel-badge {
+            font-family: var(--mono);
+            font-size: 9px;
+            color: var(--dim);
+            letter-spacing: 1px;
         }
 
-        h3 {
-            font-size: 18px;
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── METRICS GRID ─────────────────────────────────────────────── */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .metric-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px 20px;
+            transition: background 200ms, border-color 200ms, transform 200ms;
+            cursor: default;
+        }
+        .metric-card:hover {
+            background: var(--card-h);
+            border-color: var(--border2);
+            transform: translateY(-2px);
+        }
+
+        .mc-lbl {
+            font-family: var(--mono);
+            font-size: 9px;
             font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 16px;
+            color: var(--dim);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
         }
 
-        p {
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin-bottom: 16px;
+        .mc-val {
+            font-family: var(--sans);
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1;
+            letter-spacing: -1.2px;
         }
 
-        /* Footer */
+        .mc-sub {
+            font-family: var(--mono);
+            font-size: 9px;
+            color: var(--dim);
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .c-up  { color: var(--green) !important; }
+        .c-dn  { color: var(--red-b) !important; }
+        .c-red { color: var(--red) !important; }
+
+        /* ── SEGMENTS ─────────────────────────────────────────────────── */
+        .seg-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.7fr;
+            gap: 12px;
+        }
+
+        .seg-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            transition: border-color 200ms;
+        }
+        .seg-card:hover { border-color: var(--border2); }
+
+        .seg-title {
+            font-family: var(--sans);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--red);
+            letter-spacing: -0.2px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .seg-title::before {
+            content: '';
+            display: block;
+            width: 3px;
+            height: 13px;
+            background: var(--red);
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+        .data-row:last-of-type { border-bottom: none; }
+        .dr-lbl { color: var(--muted); font-family: var(--body); font-size: 12px; }
+        .dr-val { font-family: var(--mono); font-weight: 600; color: var(--text); font-size: 13px; }
+
+        .seg-body {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.75;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── FINANCIALS ───────────────────────────────────────────────── */
+        .fin-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .fin-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: border-color 200ms;
+        }
+        .fin-card:hover { border-color: var(--border2); }
+
+        .fin-header {
+            font-family: var(--mono);
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--dim);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding-bottom: 14px;
+            margin-bottom: 4px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .fin-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 9px 0;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border);
+        }
+        .fin-row:last-child { border-bottom: none; }
+        .fr-lbl { color: var(--muted); font-size: 12px; }
+        .fr-val { font-family: var(--mono); font-weight: 600; color: var(--text); }
+
+        /* ── FORECAST CHART ───────────────────────────────────────────── */
+        .forecast-wrap {
+            background: var(--card);
+            border: 1px solid var(--border2);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .forecast-legend {
+            display: flex;
+            gap: 28px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .fl-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .fl-sw-bar { width: 12px; height: 12px; border-radius: 3px; }
+        .fl-sw     { height: 3px; border-radius: 2px; width: 22px; }
+        .sw-hist   { background: rgba(255,31,58,0.75); }
+        .sw-proj   { background: rgba(255,31,58,0.2); border: 1px dashed rgba(255,31,58,0.5); }
+        .sw-gm     { background: var(--green); }
+
+        .forecast-note {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--dim);
+            line-height: 1.65;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── VALUATION SCENARIOS ──────────────────────────────────────── */
+        .val-meta {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--dim);
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 20px;
+        }
+        .val-meta span { margin-right: 24px; }
+        .val-meta strong { color: var(--text); }
+        .val-meta em { color: var(--red); font-style: normal; font-weight: 700; }
+
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr 1fr;
+            gap: 12px;
+        }
+
+        .sc-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 200ms, transform 200ms;
+        }
+        .sc-card:hover { transform: translateY(-3px); border-color: var(--border2); }
+
+        .sc-card.bear { border-top: 2px solid var(--red-b); }
+        .sc-card.base { border-top: 2px solid var(--red); border-color: var(--border2); }
+        .sc-card.bull { border-top: 2px solid var(--green); }
+
+        .sc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .sc-label {
+            font-family: var(--mono);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        .sc-label.bear { color: var(--red-b); }
+        .sc-label.base { color: var(--red); }
+        .sc-label.bull { color: var(--green); }
+
+        .sc-chip {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--dim);
+            background: rgba(255,255,255,0.04);
+            padding: 4px 10px;
+            border-radius: 5px;
+            border: 1px solid var(--border);
+        }
+
+        .sc-price {
+            font-family: var(--sans);
+            font-size: 54px;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -2.5px;
+            margin-bottom: 6px;
+        }
+        .sc-price.bear { color: var(--red-b); }
+        .sc-price.base { color: var(--text); }
+        .sc-price.bull { color: var(--green); }
+
+        .sc-delta {
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+        .sc-delta.neg  { color: var(--red-b); }
+        .sc-delta.flat { color: var(--muted); }
+        .sc-delta.pos  { color: var(--green); }
+
+        .sc-rows {
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+            flex: 1;
+        }
+
+        .sc-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .sc-row:last-of-type { border-bottom: none; }
+        .sr-lbl { color: var(--dim); }
+        .sr-val { font-family: var(--mono); color: var(--muted); }
+
+        .sc-rationale {
+            font-size: 11px;
+            color: var(--dim);
+            line-height: 1.65;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Price range bar */
+        .range-bar-wrap {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px 32px 24px;
+            margin-top: 12px;
+        }
+
+        .rb-label {
+            font-family: var(--mono);
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--dim);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 32px;
+        }
+
+        .rb-limits {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--dim);
+        }
+
+        /* ── RISK TABLE ───────────────────────────────────────────────── */
+        .risk-frame {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .risk-table { width: 100%; border-collapse: collapse; }
+
+        .risk-table thead th {
+            text-align: left;
+            padding: 11px 20px;
+            font-family: var(--mono);
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--dim);
+            background: rgba(255,255,255,0.02);
+            border-bottom: 1px solid var(--border2);
+        }
+
+        .risk-table tbody td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .risk-table tbody tr { background: var(--card); transition: background 150ms; }
+        .risk-table tbody tr:hover { background: var(--card-h); }
+        .risk-table tbody tr:last-child td { border-bottom: none; }
+
+        .risk-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 5px; font-family: var(--sans); }
+        .risk-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 5px;
+            font-family: var(--mono);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .badge-h { background: rgba(255,31,58,0.1); color: var(--red-b); border: 1px solid rgba(255,31,58,0.22); }
+        .badge-m { background: rgba(245,166,35,0.1); color: var(--amber); border: 1px solid rgba(245,166,35,0.22); }
+        .badge-l { background: rgba(0,212,106,0.1); color: var(--green); border: 1px solid rgba(0,212,106,0.22); }
+
+        /* ── CATALYSTS ────────────────────────────────────────────────── */
+        .cat-list { display: flex; flex-direction: column; }
+
+        .cat-item {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 32px;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .cat-item:first-child { padding-top: 0; }
+        .cat-item:last-child { border-bottom: none; }
+
+        .cat-date {
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--red);
+            padding-top: 3px;
+        }
+        .cat-date.future { color: var(--dim); }
+
+        .cat-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; font-family: var(--sans); }
+        .cat-body  { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+        /* ── SOURCES ──────────────────────────────────────────────────── */
+        .src-stack { display: flex; flex-direction: column; gap: 6px; margin-bottom: 32px; }
+
+        .src-item {
+            display: grid;
+            grid-template-columns: 26px 1fr;
+            gap: 12px;
+            padding: 11px 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 12px;
+            align-items: start;
+        }
+
+        .src-n { font-family: var(--mono); font-weight: 700; color: var(--red); font-size: 11px; }
+        .src-body { color: var(--muted); }
+        .src-link { color: var(--red); text-decoration: none; transition: opacity 200ms; }
+        .src-link:hover { opacity: 0.7; text-decoration: underline; }
+
+        .vfy-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .vfy-table thead th {
+            text-align: left;
+            padding: 10px 16px;
+            font-family: var(--mono);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--dim);
+            text-transform: uppercase;
+            background: rgba(255,255,255,0.02);
+            border-bottom: 1px solid var(--border2);
+        }
+
+        .vfy-table tbody td {
+            padding: 10px 16px;
+            font-size: 12px;
+            border-bottom: 1px solid var(--border);
+            background: var(--card);
+        }
+        .vfy-table tbody tr:last-child td { border-bottom: none; }
+
+        .vf  { font-weight: 600; color: var(--text); }
+        .vv  { font-family: var(--mono); color: var(--muted); }
+        .vl  { color: var(--red); text-decoration: none; font-size: 10px; }
+        .vl:hover { text-decoration: underline; }
+        .vp  { color: var(--dim); font-family: var(--mono); font-size: 10px; }
+        .vchk{ color: var(--green); font-weight: 700; }
+
+        /* ── FOOTER ───────────────────────────────────────────────────── */
         footer {
             border-top: 1px solid var(--border);
-            padding: 40px 0;
-            color: var(--text-tertiary);
-            font-size: 12px;
-            text-align: center;
+            padding: 28px 0;
+            position: relative;
+            z-index: 10;
         }
 
-        /* Responsive */
-        @media (max-width: 1200px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-                gap: 48px;
-            }
-
-            .segments-grid {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-
-            .hud-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .scenario-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .financial-grid {
-                grid-template-columns: 1fr;
-            }
+        .foot-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        @media (max-width: 768px) {
-            section {
-                padding: 50px 0;
-            }
+        .foot-brand { display: flex; align-items: center; gap: 14px; }
+        .foot-ticker { font-family: var(--sans); font-weight: 700; color: var(--red); font-size: 13px; letter-spacing: 3px; }
+        .foot-text { font-size: 11px; color: var(--dim); }
+        .foot-disc { font-size: 11px; color: var(--dim); max-width: 440px; text-align: right; line-height: 1.5; }
 
-            .container {
-                padding: 0 20px;
-            }
+        /* ── RESPONSIVE ───────────────────────────────────────────────── */
+        @media (max-width: 1100px) {
+            .hero-bottom { grid-template-columns: 1fr; }
+            .seg-grid, .scenarios-grid, .fin-grid { grid-template-columns: 1fr; }
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+            .cat-item { grid-template-columns: 110px 1fr; gap: 18px; }
+        }
 
-            h2 {
-                font-size: 24px;
-                margin-bottom: 28px;
-            }
-
-            .hero-headline {
-                font-size: 32px;
-            }
-
-            .hud-grid {
-                grid-template-columns: 1fr;
-            }
-
-            nav {
-                padding: 12px 20px;
-            }
-
-            nav-content {
-                flex-direction: column;
-                gap: 12px;
-                align-items: flex-start;
-            }
-
-            nav-right {
-                width: 100%;
-                justify-content: space-between;
-            }
+        @media (max-width: 700px) {
+            .wrap { padding: 0 20px; }
+            .nav-inner, .hero-inner, .foot-inner { padding: 0 20px; }
+            .foot-inner { flex-direction: column; gap: 14px; align-items: flex-start; }
+            .foot-disc { text-align: left; max-width: 100%; }
+            .metrics-grid { grid-template-columns: 1fr 1fr; }
+            .hero-h1 { font-size: 64px; letter-spacing: -3px; }
+            .cat-item { grid-template-columns: 1fr; gap: 4px; }
+            .val-meta { flex-direction: column; gap: 4px; }
+            .kpi-grid { grid-template-columns: 1fr 1fr; }
+            .kpi-pill:nth-child(1) { grid-column: 1 / -1; }
         }
     </style>
 </head>
 <body>
 
-<!-- Navigation -->
+<!-- ═══════ ANIMATED WAVE CANVAS ═══════════════════════════════════════════ -->
+<canvas class="wave-canvas" id="waveCanvas"></canvas>
+
+<!-- ═══════ NAV ═══════════════════════════════════════════════════════════ -->
 <nav>
-    <nav-content>
-        <nav-left>
+    <div class="nav-inner">
+        <div class="nav-brand">
             <div class="nav-ticker">TSLA</div>
-            <div class="nav-company">Tesla, Inc.</div>
-        </nav-left>
-        <nav-right>
-            <div class="price-badge">
-                <div class="current-price" id="nav-price">$432.33</div>
-                <div class="price-change" id="nav-change">
-                    <span id="nav-pct">+18.5%</span>
-                </div>
+            <div class="nav-label">Tesla, Inc. &nbsp;·&nbsp; Equity Research</div>
+        </div>
+        <div class="nav-right">
+            <div id="nav-price">$432.33</div>
+            <div id="nav-chg" class="up">+0.0%</div>
+            <div class="live-pill">
+                <div id="ldot" class="live-dot"></div>
+                <span id="ltxt" class="live-txt">LIVE</span>
             </div>
-            <div class="live-indicator">
-                <div class="live-dot active" id="live-dot"></div>
-                <span id="live-status">LIVE</span>
-            </div>
-        </nav-right>
-    </nav-content>
+        </div>
+    </div>
 </nav>
 
-<!-- Hero Section -->
-<section class="hero">
-    <div class="container">
-        <div class="hero-grid">
-            <div class="hero-left">
-                <h1 class="hero-headline">Autonomy, Energy & Scale</h1>
-                <p class="hero-subline">Tesla's transition from automotive to autonomous vehicles, AI software, and energy storage. A $1.6T valuation anchored on 2026 robotaxi roadmap expansion and FSD monetization.</p>
-                <div class="stat-chips">
-                    <div class="stat-chip">
-                        <span class="stat-label">Q1 Revenue</span>
-                        <span class="stat-value">$22.4B</span>
-                    </div>
-                    <div class="stat-chip">
-                        <span class="stat-label">Gross Margin</span>
-                        <span class="stat-value">21.1%</span>
-                    </div>
-                    <div class="stat-chip">
-                        <span class="stat-label">Market Cap</span>
-                        <span class="stat-value">$1.53T</span>
-                    </div>
-                    <div class="stat-chip">
-                        <span class="stat-label">EV / NTM Rev</span>
-                        <span class="stat-value">7.2×</span>
-                    </div>
-                    <div class="stat-chip">
-                        <span class="stat-label">Net Cash</span>
-                        <span class="stat-value">$35.5B</span>
-                    </div>
+<!-- ═══════ HERO ══════════════════════════════════════════════════════════ -->
+<section id="hero">
+    <div class="hero-inner">
+        <div class="hero-eyebrow">
+            <span class="eyebrow-line"></span>
+            Q1 2026 &nbsp;·&nbsp; Equity Research
+        </div>
+
+        <h1 class="hero-h1">
+            <span class="accent">AUTONOMY</span>
+            <span class="red-word">ENERGY</span>
+            SCALE
+        </h1>
+
+        <p class="hero-sub">
+            Tesla's $1.53T market cap anchored on 2026 robotaxi expansion,
+            FSD monetization, and energy storage compounding—at
+            <strong>14.5× NTM Revenue</strong>.
+        </p>
+
+        <div class="hero-bottom">
+            <!-- KPI pills -->
+            <div class="kpi-grid">
+                <div class="kpi-pill">
+                    <div class="kpi-label">Market Cap</div>
+                    <div class="kpi-val">$1.53T</div>
+                    <div class="kpi-sub">as of May 27, 2026</div>
+                </div>
+                <div class="kpi-pill">
+                    <div class="kpi-label">Q1 Revenue</div>
+                    <div class="kpi-val">$22.4B</div>
+                    <div class="kpi-sub">+16% YoY</div>
+                </div>
+                <div class="kpi-pill">
+                    <div class="kpi-label">Gross Margin</div>
+                    <div class="kpi-val">21.1%</div>
+                    <div class="kpi-sub">Q1 2026</div>
+                </div>
+                <div class="kpi-pill">
+                    <div class="kpi-label">EV / NTM Rev</div>
+                    <div class="kpi-val">14.5×</div>
+                    <div class="kpi-sub">current multiple</div>
+                </div>
+                <div class="kpi-pill">
+                    <div class="kpi-label">Net Cash</div>
+                    <div class="kpi-val">$35.5B</div>
+                    <div class="kpi-sub">strong balance sheet</div>
                 </div>
             </div>
-            <div class="hero-visual">
-                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+
+            <!-- Hero price chart -->
+            <div class="hero-chart-panel">
+                <div class="panel-header">
+                    <span class="panel-title">TSLA Price History &nbsp;·&nbsp; 2022 – May 2026</span>
+                    <span class="panel-badge">APPROXIMATE</span>
+                </div>
+                <svg viewBox="0 0 620 240" xmlns="http://www.w3.org/2000/svg"
+                     style="width:100%;display:block;padding:14px 20px 18px 16px;">
                     <defs>
-                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style="stop-color:#E31937;stop-opacity:0.1" />
-                            <stop offset="100%" style="stop-color:#E31937;stop-opacity:0" />
+                        <linearGradient id="priceGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ff1f3a" stop-opacity="0.3"/>
+                            <stop offset="100%" stop-color="#ff1f3a" stop-opacity="0"/>
                         </linearGradient>
-                        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2a2a2a" stroke-width="1" opacity="0.5"/>
-                        </pattern>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="2" result="blur"/>
+                            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                        </filter>
                     </defs>
-                    <rect width="400" height="400" fill="url(#grid)" />
-                    <rect width="400" height="400" fill="url(#grad1)" />
-
-                    <!-- Central hexagon grid -->
-                    <g opacity="0.8">
-                        <circle cx="200" cy="200" r="100" fill="none" stroke="#E31937" stroke-width="2" opacity="0.3"/>
-                        <circle cx="200" cy="200" r="80" fill="none" stroke="#E31937" stroke-width="1.5" opacity="0.2"/>
-                        <circle cx="200" cy="200" r="60" fill="none" stroke="#E31937" stroke-width="1" opacity="0.15"/>
-                    </g>
-
-                    <!-- Corner nodes -->
-                    <circle cx="80" cy="80" r="4" fill="#E31937" opacity="0.6"/>
-                    <circle cx="320" cy="80" r="4" fill="#E31937" opacity="0.6"/>
-                    <circle cx="80" cy="320" r="4" fill="#E31937" opacity="0.6"/>
-                    <circle cx="320" cy="320" r="4" fill="#E31937" opacity="0.6"/>
-
-                    <!-- Center dot -->
-                    <circle cx="200" cy="200" r="6" fill="#E31937"/>
-
-                    <!-- Connection lines -->
-                    <line x1="200" y1="200" x2="80" y2="80" stroke="#E31937" stroke-width="1" opacity="0.3"/>
-                    <line x1="200" y1="200" x2="320" y2="80" stroke="#E31937" stroke-width="1" opacity="0.3"/>
-                    <line x1="200" y1="200" x2="80" y2="320" stroke="#E31937" stroke-width="1" opacity="0.3"/>
-                    <line x1="200" y1="200" x2="320" y2="320" stroke="#E31937" stroke-width="1" opacity="0.3"/>
-
-                    <!-- Data nodes -->
-                    <g opacity="0.5">
-                        <circle cx="200" cy="100" r="2" fill="#E31937"/>
-                        <circle cx="300" cy="200" r="2" fill="#E31937"/>
-                        <circle cx="200" cy="300" r="2" fill="#E31937"/>
-                        <circle cx="100" cy="200" r="2" fill="#E31937"/>
-                        <circle cx="270" cy="130" r="2" fill="#E31937"/>
-                        <circle cx="130" cy="270" r="2" fill="#E31937"/>
-                    </g>
+                    <!-- Grid lines -->
+                    <line x1="0" y1="38"  x2="580" y2="38"  stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                    <line x1="0" y1="83"  x2="580" y2="83"  stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                    <line x1="0" y1="128" x2="580" y2="128" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                    <line x1="0" y1="173" x2="580" y2="173" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                    <!-- Price axis -->
+                    <text x="585" y="41"  fill="#282840" font-size="8" font-family="monospace">$500</text>
+                    <text x="585" y="86"  fill="#282840" font-size="8" font-family="monospace">$375</text>
+                    <text x="585" y="131" fill="#282840" font-size="8" font-family="monospace">$250</text>
+                    <text x="585" y="176" fill="#282840" font-size="8" font-family="monospace">$125</text>
+                    <!-- Year dividers -->
+                    <line x1="127" y1="0" x2="127" y2="190" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                    <line x1="254" y1="0" x2="254" y2="190" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                    <line x1="381" y1="0" x2="381" y2="190" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                    <line x1="508" y1="0" x2="508" y2="190" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                    <!-- Year labels -->
+                    <text x="4"   y="206" fill="#282840" font-size="8" font-family="monospace">2022</text>
+                    <text x="130" y="206" fill="#282840" font-size="8" font-family="monospace">2023</text>
+                    <text x="257" y="206" fill="#282840" font-size="8" font-family="monospace">2024</text>
+                    <text x="384" y="206" fill="#282840" font-size="8" font-family="monospace">2025</text>
+                    <text x="511" y="206" fill="#282840" font-size="8" font-family="monospace">2026</text>
+                    <!-- Area fill -->
+                    <polygon
+                        points="0,75 30,118 52,150 76,178 104,190 138,164 162,132 195,138 232,136 266,170 295,162 328,142 352,96 370,75 400,128 422,152 448,141 478,128 495,121 516,100 541,85 570,62 570,190 0,190"
+                        fill="url(#priceGrad)"/>
+                    <!-- Price line -->
+                    <polyline
+                        points="0,75 30,118 52,150 76,178 104,190 138,164 162,132 195,138 232,136 266,170 295,162 328,142 352,96 370,75 400,128 422,152 448,141 478,128 495,121 516,100 541,85 570,62"
+                        fill="none"
+                        stroke="#ff1f3a"
+                        stroke-width="2"
+                        stroke-linejoin="round"
+                        stroke-linecap="round"
+                        filter="url(#glow)"/>
+                    <!-- Pulse rings at current price -->
+                    <circle cx="570" cy="62" r="12" fill="none" stroke="#ff1f3a" stroke-width="1" opacity="0.2">
+                        <animate attributeName="r" values="6;16;6" dur="2.5s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.4;0;0.4" dur="2.5s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="570" cy="62" r="4" fill="#ff1f3a"/>
+                    <!-- Price label -->
+                    <rect x="518" y="46" width="50" height="13" rx="4"
+                          fill="rgba(255,31,58,0.15)" stroke="rgba(255,31,58,0.4)" stroke-width="1"/>
+                    <text x="543" y="56.5" fill="#ff4d63" font-size="8" font-family="monospace"
+                          font-weight="bold" text-anchor="middle">$432.33</text>
                 </svg>
             </div>
         </div>
     </div>
 </section>
 
-<!-- HUD Telemetry Stats -->
+<!-- ═══════ 01 · KEY METRICS ══════════════════════════════════════════════ -->
 <section>
-    <div class="container">
-        <h2>HUD Telemetry</h2>
-        <div class="hud-grid">
-            <div class="hud-cell">
-                <div class="hud-label">TTM Revenue</div>
-                <div class="hud-value">$89.2</div>
-                <div class="hud-unit">B</div>
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-n">01</span>
+            <span class="sec-t">HUD Telemetry</span>
+            <div class="sec-rule"></div>
+            <span class="sec-meta">Q1 2026 · AS REPORTED</span>
+        </div>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="mc-lbl">TTM Revenue</div>
+                <div class="mc-val">$89.2<span style="font-size:14px;color:var(--dim)">B</span></div>
+                <div class="mc-sub">trailing twelve months</div>
             </div>
-            <div class="hud-cell">
-                <div class="hud-label">YoY Growth</div>
-                <div class="hud-value">+16%</div>
-                <div class="hud-unit">Q1 2026 vs Q1 2025</div>
+            <div class="metric-card">
+                <div class="mc-lbl">Q1 YoY Growth</div>
+                <div class="mc-val c-up">+16%</div>
+                <div class="mc-sub">vs Q1 2025</div>
             </div>
-            <div class="hud-cell">
-                <div class="hud-label">Operating Margin</div>
-                <div class="hud-value">4.0%</div>
-                <div class="hud-unit">Q1 2026 GAAP</div>
+            <div class="metric-card">
+                <div class="mc-lbl">Operating Margin</div>
+                <div class="mc-val">4.0%</div>
+                <div class="mc-sub">Q1 2026 GAAP</div>
             </div>
-            <div class="hud-cell">
-                <div class="hud-label">Free Cash Flow</div>
-                <div class="hud-value">-$0.1</div>
-                <div class="hud-unit">B Q1 2026</div>
+            <div class="metric-card">
+                <div class="mc-lbl">Free Cash Flow</div>
+                <div class="mc-val c-dn">-$0.1<span style="font-size:14px;color:var(--dim)">B</span></div>
+                <div class="mc-sub">Q1 2026</div>
             </div>
-            <div class="hud-cell">
-                <div class="hud-label">Vehicle Deliveries</div>
-                <div class="hud-value">358,023</div>
-                <div class="hud-unit">Q1 2026</div>
+            <div class="metric-card">
+                <div class="mc-lbl">Vehicle Deliveries</div>
+                <div class="mc-val">358<span style="font-size:14px;color:var(--dim)">k</span></div>
+                <div class="mc-sub">units Q1 2026</div>
             </div>
-            <div class="hud-cell">
-                <div class="hud-label">Energy Deployed</div>
-                <div class="hud-value">8.8</div>
-                <div class="hud-unit">GWh Q1 2026</div>
+            <div class="metric-card">
+                <div class="mc-lbl">Energy Deployed</div>
+                <div class="mc-val">8.8<span style="font-size:14px;color:var(--dim)">GWh</span></div>
+                <div class="mc-sub">Q1 2026</div>
             </div>
-            <div class="hud-cell">
-                <div class="hud-label">Net Cash Position</div>
-                <div class="hud-value">$35.5</div>
-                <div class="hud-unit">B as of Q1 2026</div>
+            <div class="metric-card">
+                <div class="mc-lbl">Net Cash</div>
+                <div class="mc-val">$35.5<span style="font-size:14px;color:var(--dim)">B</span></div>
+                <div class="mc-sub">as of Q1 2026</div>
             </div>
-            <div class="hud-cell">
-                <div class="hud-label">Diluted Shares</div>
-                <div class="hud-value">3,538</div>
-                <div class="hud-unit">M weighted avg Q1 2026</div>
+            <div class="metric-card">
+                <div class="mc-lbl">Diluted Shares</div>
+                <div class="mc-val">3,538<span style="font-size:14px;color:var(--dim)">M</span></div>
+                <div class="mc-sub">wtd avg Q1 2026</div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Business Segments -->
+<!-- ═══════ 02 · SEGMENTS ═════════════════════════════════════════════════ -->
 <section>
-    <div class="container">
-        <h2>Business Segments</h2>
-        <div class="segments-grid">
-            <div class="segment-card">
-                <div class="segment-name">Automotive</div>
-                <div class="segment-metric">
-                    <span class="metric-label">Q1 2026 Revenue</span>
-                    <span class="metric-value">$16.2B</span>
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-n">02</span>
+            <span class="sec-t">Business Segments</span>
+            <div class="sec-rule"></div>
+            <span class="sec-meta">Q1 2026</span>
+        </div>
+        <div class="seg-grid">
+            <div class="seg-card">
+                <div class="seg-title">Automotive</div>
+                <div class="data-row"><span class="dr-lbl">Q1 2026 Revenue</span><span class="dr-val">$16.2B</span></div>
+                <div class="data-row"><span class="dr-lbl">% of Total</span><span class="dr-val">72.5%</span></div>
+                <div class="data-row"><span class="dr-lbl">Gross Margin</span><span class="dr-val">21.1%</span></div>
+                <div class="data-row"><span class="dr-lbl">YoY Growth</span><span class="dr-val c-up">+16%</span></div>
+                <p class="seg-body">Core EV business across Models 3, Y, S, X, and Cybertruck. Margin recovery in Q1 2026 driven by manufacturing efficiency, lower input costs, and one-time items. Exposed to intensifying Chinese competition from BYD and Li Auto and rising capex obligations.</p>
+            </div>
+            <div class="seg-card">
+                <div class="seg-title">Energy &amp; Services</div>
+                <div class="data-row"><span class="dr-lbl">Energy Q1 2026</span><span class="dr-val">$2.4B</span></div>
+                <div class="data-row"><span class="dr-lbl">Services Q1 2026</span><span class="dr-val">$3.8B</span></div>
+                <div class="data-row"><span class="dr-lbl">Energy Gross Margin</span><span class="dr-val c-up">39.5%</span></div>
+                <div class="data-row"><span class="dr-lbl">Services YoY Growth</span><span class="dr-val c-up">+42%</span></div>
+                <p class="seg-body">Energy generation and storage (Powerwall, Megapack) with 8.8 GWh deployed in Q1. Services — FSD subscriptions, insurance, maintenance — is the fastest-growing segment. Energy gross margins expanded from 28.8% to 39.5% YoY. Services subscription monetization accelerating as the FSD user base grows and recurring ARR compounds.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ 03 · FINANCIALS ═══════════════════════════════════════════════ -->
+<section>
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-n">03</span>
+            <span class="sec-t">Financial Snapshot</span>
+            <div class="sec-rule"></div>
+            <span class="sec-meta">Q1 2026 · SEC 10-Q</span>
+        </div>
+        <div class="fin-grid">
+            <div class="fin-card">
+                <div class="fin-header">Income Statement · Q1 2026</div>
+                <div class="fin-row"><span class="fr-lbl">Total Revenue</span><span class="fr-val">$22.4B</span></div>
+                <div class="fin-row"><span class="fr-lbl">Gross Profit</span><span class="fr-val">$4.73B</span></div>
+                <div class="fin-row"><span class="fr-lbl">Operating Income</span><span class="fr-val">$0.90B</span></div>
+                <div class="fin-row"><span class="fr-lbl">Net Income (GAAP)</span><span class="fr-val">$0.48B</span></div>
+                <div class="fin-row"><span class="fr-lbl">EPS — GAAP Diluted</span><span class="fr-val">$0.14</span></div>
+                <div class="fin-row"><span class="fr-lbl">EPS — Adjusted</span><span class="fr-val c-up">$0.41</span></div>
+            </div>
+            <div class="fin-card">
+                <div class="fin-header">Balance Sheet · Q1 2026</div>
+                <div class="fin-row"><span class="fr-lbl">Cash &amp; Investments</span><span class="fr-val">$44.7B</span></div>
+                <div class="fin-row"><span class="fr-lbl">Total Debt</span><span class="fr-val">$9.2B</span></div>
+                <div class="fin-row"><span class="fr-lbl">Net Cash</span><span class="fr-val c-up">$35.5B</span></div>
+                <div class="fin-row"><span class="fr-lbl">Stockholders' Equity</span><span class="fr-val">$84.8B</span></div>
+                <div class="fin-row"><span class="fr-lbl">Debt / Equity</span><span class="fr-val">10.6%</span></div>
+            </div>
+            <div class="fin-card">
+                <div class="fin-header">Consensus Estimates · 2026E</div>
+                <div class="fin-row"><span class="fr-lbl">NTM Revenue</span><span class="fr-val">$103.4B</span></div>
+                <div class="fin-row"><span class="fr-lbl">Revenue Growth</span><span class="fr-val c-up">+15%</span></div>
+                <div class="fin-row"><span class="fr-lbl">Capex Guidance</span><span class="fr-val c-dn">$25B+</span></div>
+                <div class="fin-row"><span class="fr-lbl">Consensus EPS</span><span class="fr-val">$1.37</span></div>
+                <div class="fin-row"><span class="fr-lbl">P/E (2026E)</span><span class="fr-val">315×</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ 04 · FORECAST CHART ══════════════════════════════════════════ -->
+<section>
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-n">04</span>
+            <span class="sec-t">Revenue &amp; Margin Forecast</span>
+            <div class="sec-rule"></div>
+            <span class="sec-meta">2022 – 2028E</span>
+        </div>
+        <div class="forecast-wrap">
+            <div class="forecast-legend">
+                <div class="fl-item"><div class="fl-sw-bar sw-hist"></div> Revenue — Historical</div>
+                <div class="fl-item"><div class="fl-sw-bar sw-proj"></div> Revenue — Projected (2026–28E)</div>
+                <div class="fl-item"><div class="fl-sw sw-gm"></div> Gross Margin %</div>
+            </div>
+            <div style="position:relative;height:360px;">
+                <canvas id="forecastChart"></canvas>
+            </div>
+            <p class="forecast-note">* 2026E–2028E values represent consensus analyst estimates. Projected bars shown at reduced opacity. Gross margin projections assume robotaxi ramp, continued energy segment growth, and manufacturing scale benefits. Historical data sourced from Tesla SEC filings. 2025 revenue reflects TTM as of Q1 2026.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ 05 · VALUATION ════════════════════════════════════════════════ -->
+<section>
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-n">05</span>
+            <span class="sec-t">3-Scenario Valuation</span>
+            <div class="sec-rule"></div>
+            <span class="sec-meta">EV / NTM REVENUE</span>
+        </div>
+        <div class="val-meta">
+            <span>Price: <strong>$432.33</strong></span>
+            <span>Mkt Cap: <strong>$1,530B</strong></span>
+            <span>EV: <strong>$1,494.5B</strong></span>
+            <span>NTM Rev: <strong>$103.4B</strong></span>
+            <span>Current EV/Rev: <em id="current-mult">14.5×</em></span>
+            <span>Net Cash: <strong>+$35.5B</strong></span>
+            <span>Shares: <strong>3,538M</strong></span>
+        </div>
+        <div class="scenarios-grid">
+            <!-- BEAR -->
+            <div class="sc-card bear">
+                <div class="sc-top">
+                    <div class="sc-label bear">BEAR</div>
+                    <div class="sc-chip">10× EV/Rev</div>
                 </div>
-                <div class="segment-metric">
-                    <span class="metric-label">% of Total</span>
-                    <span class="metric-value">72.5%</span>
+                <div class="sc-price bear" id="bear-price">$302</div>
+                <div class="sc-delta neg" id="bear-delta">↓ −30.1% from current</div>
+                <div class="sc-rows">
+                    <div class="sc-row"><span class="sr-lbl">NTM Revenue</span><span class="sr-val">$103.4B</span></div>
+                    <div class="sc-row"><span class="sr-lbl">EV Multiple</span><span class="sr-val">10.0×</span></div>
+                    <div class="sc-row"><span class="sr-lbl">Implied EV</span><span class="sr-val">$1,034.0B</span></div>
+                    <div class="sc-row"><span class="sr-lbl">+ Net Cash</span><span class="sr-val">+$35.5B</span></div>
+                    <div class="sc-row"><span class="sr-lbl">Equity Value</span><span class="sr-val">$1,069.5B</span></div>
+                    <div class="sc-row"><span class="sr-lbl">÷ Shares</span><span class="sr-val">3,538M</span></div>
+                    <div class="sc-row"><span class="sr-lbl" style="color:var(--muted)">→ Price/Share</span><span class="sr-val" style="color:var(--red-b);font-weight:700">$302</span></div>
                 </div>
-                <div class="segment-metric">
-                    <span class="metric-label">Gross Margin</span>
-                    <span class="metric-value">21.1%</span>
+                <p class="sc-rationale">Multiple contraction: competitive pressure from BYD, margin compression, robotaxi delays, $25B capex without near-term returns. Regulatory headwinds on FSD.</p>
+            </div>
+            <!-- BASE -->
+            <div class="sc-card base">
+                <div class="sc-top">
+                    <div class="sc-label base">BASE</div>
+                    <div class="sc-chip">14.5× EV/Rev</div>
                 </div>
-                <div class="segment-metric">
-                    <span class="metric-label">YoY Growth</span>
-                    <span class="metric-value">+16%</span>
+                <div class="sc-price base" id="base-price">$434</div>
+                <div class="sc-delta flat" id="base-delta">≈ Fair value at current multiple</div>
+                <div class="sc-rows">
+                    <div class="sc-row"><span class="sr-lbl">NTM Revenue</span><span class="sr-val">$103.4B</span></div>
+                    <div class="sc-row"><span class="sr-lbl">EV Multiple</span><span class="sr-val">14.5×</span></div>
+                    <div class="sc-row"><span class="sr-lbl">Implied EV</span><span class="sr-val">$1,499.3B</span></div>
+                    <div class="sc-row"><span class="sr-lbl">+ Net Cash</span><span class="sr-val">+$35.5B</span></div>
+                    <div class="sc-row"><span class="sr-lbl">Equity Value</span><span class="sr-val">$1,534.8B</span></div>
+                    <div class="sc-row"><span class="sr-lbl">÷ Shares</span><span class="sr-val">3,538M</span></div>
+                    <div class="sc-row"><span class="sr-lbl" style="color:var(--muted)">→ Price/Share</span><span class="sr-val" style="color:var(--text);font-weight:700">$434</span></div>
                 </div>
-                <div class="segment-description">
-                    Core EV business: Models 3, Y, S, X, Cybertruck. Margin recovery in Q1 2026 via manufacturing efficiency, lower input costs, and potential one-time benefits (warranty reversals, tariff refunds). Exposed to Chinese competition (BYD, Li Auto) and rising capex for new platforms.
+                <p class="sc-rationale">Current trading multiple holds: robotaxi ramps gradually, energy/services 25%+ CAGR, gross margins stable 20–22%, FSD monetization compounds through 2027.</p>
+            </div>
+            <!-- BULL -->
+            <div class="sc-card bull">
+                <div class="sc-top">
+                    <div class="sc-label bull">BULL</div>
+                    <div class="sc-chip">22× EV/Rev</div>
+                </div>
+                <div class="sc-price bull" id="bull-price">$653</div>
+                <div class="sc-delta pos" id="bull-delta">↑ +51.1% from current</div>
+                <div class="sc-rows">
+                    <div class="sc-row"><span class="sr-lbl">NTM Revenue</span><span class="sr-val">$103.4B</span></div>
+                    <div class="sc-row"><span class="sr-lbl">EV Multiple</span><span class="sr-val">22.0×</span></div>
+                    <div class="sc-row"><span class="sr-lbl">Implied EV</span><span class="sr-val">$2,274.8B</span></div>
+                    <div class="sc-row"><span class="sr-lbl">+ Net Cash</span><span class="sr-val">+$35.5B</span></div>
+                    <div class="sc-row"><span class="sr-lbl">Equity Value</span><span class="sr-val">$2,310.3B</span></div>
+                    <div class="sc-row"><span class="sr-lbl">÷ Shares</span><span class="sr-val">3,538M</span></div>
+                    <div class="sc-row"><span class="sr-lbl" style="color:var(--muted)">→ Price/Share</span><span class="sr-val" style="color:var(--green);font-weight:700">$653</span></div>
+                </div>
+                <p class="sc-rationale">Robotaxi inflection: 10+ metros by YE2026, $10B+ FSD ARR by 2027, Optimus credibility, energy at 40%+ margins. Market re-rates TSLA on software-like multiple.</p>
+            </div>
+        </div>
+
+        <!-- Price Range Bar -->
+        <div class="range-bar-wrap">
+            <div class="rb-label">Scenario Price Range — Current vs. Bear / Bull Targets</div>
+            <!--
+                Scale: $150 → 0%, $750 → 100%   (range = $600)
+                Bear  $302: (302-150)/600 = 25.3%
+                Base  $434: (434-150)/600 = 47.3%
+                Now   $432: (432-150)/600 = 47.0%
+                Bull  $653: (653-150)/600 = 83.8%
+            -->
+            <div style="position:relative;height:50px;margin-bottom:16px;">
+                <div style="position:absolute;top:22px;left:0;right:0;height:6px;background:rgba(255,255,255,0.05);border-radius:100px;overflow:visible;">
+                    <div style="position:absolute;left:0;top:0;width:25.3%;height:100%;background:linear-gradient(90deg,rgba(255,77,99,0.1),rgba(255,77,99,0.35));border-radius:100px 0 0 100px;"></div>
+                    <div style="position:absolute;left:25.3%;top:0;width:58.5%;height:100%;background:linear-gradient(90deg,rgba(255,77,99,0.15),rgba(0,212,106,0.35));"></div>
+                </div>
+                <div style="position:absolute;top:16px;left:25.3%;transform:translateX(-50%);">
+                    <div style="width:14px;height:14px;border-radius:50%;background:var(--red-b);border:2px solid var(--bg-0);margin:0 auto;"></div>
+                    <div style="font-family:var(--mono);font-size:9px;color:var(--red-b);text-align:center;margin-top:6px;white-space:nowrap;">BEAR $302</div>
+                </div>
+                <div style="position:absolute;top:10px;left:47.0%;transform:translateX(-50%);">
+                    <div style="font-family:var(--mono);font-size:10px;color:var(--text);font-weight:700;text-align:center;white-space:nowrap;margin-bottom:3px;">NOW $432</div>
+                    <div style="width:14px;height:14px;border-radius:50%;background:var(--text);border:2px solid var(--bg-0);margin:0 auto;"></div>
+                </div>
+                <div style="position:absolute;top:16px;left:83.8%;transform:translateX(-50%);">
+                    <div style="width:14px;height:14px;border-radius:50%;background:var(--green);border:2px solid var(--bg-0);margin:0 auto;"></div>
+                    <div style="font-family:var(--mono);font-size:9px;color:var(--green);text-align:center;margin-top:6px;white-space:nowrap;">BULL $653</div>
                 </div>
             </div>
-            <div class="segment-card">
-                <div class="segment-name">Energy & Services</div>
-                <div class="segment-metric">
-                    <span class="metric-label">Energy Q1 2026</span>
-                    <span class="metric-value">$2.4B</span>
+            <div class="rb-limits">
+                <span>$150</span><span>$262</span><span>$375</span><span>$487</span><span>$600</span><span>$750</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ 06 · RISK MATRIX ══════════════════════════════════════════════ -->
+<section>
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-n">06</span>
+            <span class="sec-t">Risk Matrix</span>
+            <div class="sec-rule"></div>
+        </div>
+        <div class="risk-frame">
+            <table class="risk-table">
+                <thead>
+                    <tr>
+                        <th style="width:22%">Risk Factor</th>
+                        <th style="width:11%">Severity</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><div class="risk-name">Regulatory / Legal</div></td>
+                        <td><span class="badge badge-h">HIGH</span></td>
+                        <td class="risk-desc">FSD "full self-driving" claims under NHTSA and DOJ scrutiny. Regulatory approval timelines for robotaxi operations are unpredictable. Liability exposure if accidents occur at scale. Tariff dynamics on EV imports.</td>
+                    </tr>
+                    <tr>
+                        <td><div class="risk-name">Competitive Intensity</div></td>
+                        <td><span class="badge badge-h">HIGH</span></td>
+                        <td class="risk-desc">BYD dominates EV market share globally. Legacy OEMs (VW, Hyundai, GM) scaling EV production. Waymo, Cruise, and Mobileye competing on robotaxi. Ongoing price competition continues eroding automotive margins.</td>
+                    </tr>
+                    <tr>
+                        <td><div class="risk-name">Valuation / Sentiment</div></td>
+                        <td><span class="badge badge-h">HIGH</span></td>
+                        <td class="risk-desc">Trading at 315× 2026E P/E (vs 18× S&amp;P 500) and 14.5× NTM revenue. Extreme multiple contraction risk if robotaxi delays or profitability disappoints. Elon Musk execution and governance risk.</td>
+                    </tr>
+                    <tr>
+                        <td><div class="risk-name">Capital Intensity</div></td>
+                        <td><span class="badge badge-m">MEDIUM</span></td>
+                        <td class="risk-desc">$25B+ 2026 capex guidance (~24% of NTM revenue) for factories, AI/robotics R&amp;D, battery. Must generate meaningful ROI; otherwise risks value destruction at current multiples.</td>
+                    </tr>
+                    <tr>
+                        <td><div class="risk-name">Macro / Demand</div></td>
+                        <td><span class="badge badge-m">MEDIUM</span></td>
+                        <td class="risk-desc">EV adoption is cyclical; consumer spending tied to interest rates and employment. Recession could reduce premium vehicle demand. Fleet oversupply possible if competition accelerates simultaneously.</td>
+                    </tr>
+                    <tr>
+                        <td><div class="risk-name">Technology / Execution</div></td>
+                        <td><span class="badge badge-m">MEDIUM</span></td>
+                        <td class="risk-desc">Optimus and FSD Unsupervised commercialization timelines remain uncertain. Software defects in autonomous driving could trigger costly recalls. Hardware liabilities (battery, motor) ongoing.</td>
+                    </tr>
+                    <tr>
+                        <td><div class="risk-name">Supply Chain</div></td>
+                        <td><span class="badge badge-l">LOW</span></td>
+                        <td class="risk-desc">Semiconductor availability improving. Battery supply secured via internal production and contracts. Geopolitical risk manageable with diversification. Current environment benign vs 2021–2023.</td>
+                    </tr>
+                    <tr>
+                        <td><div class="risk-name">Energy / ESG</div></td>
+                        <td><span class="badge badge-l">LOW</span></td>
+                        <td class="risk-desc">Energy storage benefits from grid decarbonization tailwinds. ESG profile strong. Policy support in US and EU long-term. Minimal downside from ESG investor pressure at current trajectory.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ 07 · CATALYSTS ════════════════════════════════════════════════ -->
+<section>
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-n">07</span>
+            <span class="sec-t">Catalysts &amp; Timeline</span>
+            <div class="sec-rule"></div>
+            <span class="sec-meta">2026</span>
+        </div>
+        <div class="cat-list">
+            <div class="cat-item">
+                <div class="cat-date">April 2026</div>
+                <div>
+                    <div class="cat-title">FSD Approval in Netherlands</div>
+                    <p class="cat-body">Tesla received regulatory approval to deploy Full Self-Driving (Supervised) in the Netherlands — the first European market. Demonstrates regulatory progress for autonomous driving beyond North America, critical to the long-term recurring revenue narrative and European FSD monetization.</p>
                 </div>
-                <div class="segment-metric">
-                    <span class="metric-label">Services Q1 2026</span>
-                    <span class="metric-value">$3.8B</span>
+            </div>
+            <div class="cat-item">
+                <div class="cat-date">April 2026</div>
+                <div>
+                    <div class="cat-title">Robotaxi Launch — Dallas &amp; Houston</div>
+                    <p class="cat-body">Tesla commenced unsupervised robotaxi rides in Dallas and Houston. CyberCab unit cost ~$22k vs Waymo's $50k+ — a significant cost advantage. Expansion to 10 metros by YE2026 targeted. This is the key inflection point for the autonomous mobility revenue thesis.</p>
                 </div>
-                <div class="segment-metric">
-                    <span class="metric-label">Energy GM</span>
-                    <span class="metric-value">39.5%</span>
+            </div>
+            <div class="cat-item">
+                <div class="cat-date">April 22, 2026</div>
+                <div>
+                    <div class="cat-title">Q1 2026 Earnings Beat — Margin Recovery</div>
+                    <p class="cat-body">Gross margin jumped to 21.1% vs 16.3% prior year. Q1 revenue $22.4B (+16% YoY). Adjusted EPS $0.41 beat consensus. Recovery driven by manufacturing efficiency, input cost reductions. Shows a credible path to 23%+ long-term margins.</p>
                 </div>
-                <div class="segment-metric">
-                    <span class="metric-label">Services YoY</span>
-                    <span class="metric-value">+42%</span>
+            </div>
+            <div class="cat-item">
+                <div class="cat-date">April 22, 2026</div>
+                <div>
+                    <div class="cat-title">Capex Guidance Raised to $25B+</div>
+                    <p class="cat-body">Tesla raised 2026 full-year capex guidance from $20B to $25B+ for new manufacturing, AI/robotics R&amp;D, and battery production — signaling long-term growth confidence. Near-term FCF pressure if ROI materializes slowly vs expectations.</p>
                 </div>
-                <div class="segment-description">
-                    Energy generation and storage (Powerwall, Megapack) expanding globally with 8.8 GWh deployed in Q1 2026. Services includes FSD subscriptions, insurance, maintenance, and parts—fastest-growing segment. Energy margins at 39.5% vs 28.8% prior year. Energy revenue down 12% YoY in Q1 (timing/supply constraints) but structurally strong. Services subscription monetization accelerating as FSD user base grows.
+            </div>
+            <div class="cat-item">
+                <div class="cat-date future">H2 2026 — Forward</div>
+                <div>
+                    <div class="cat-title">Optimus Production Line Credibility</div>
+                    <p class="cat-body">Elon Musk projects Optimus could become Tesla's largest revenue line by 2030. Mid-year production line demonstration is the key credibility gate investors are watching. Commercial deployment scenarios (warehouse, home, manufacturing) to be tested. Speculative but narrative-critical.</p>
+                </div>
+            </div>
+            <div class="cat-item">
+                <div class="cat-date future">H2 2026 — Forward</div>
+                <div>
+                    <div class="cat-title">FSD Subscription ARR Inflection</div>
+                    <p class="cat-body">FSD user base expanding with subscription ARR compounding. Tesla targeting meaningful recurring revenue. If FSD achieves $10B+ ARR by 2027, it transforms the valuation framework — software multiples vs automotive multiples. The single metric the Street watches most closely.</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Financial Snapshot -->
+<!-- ═══════ 08 · SOURCES ══════════════════════════════════════════════════ -->
 <section>
-    <div class="container">
-        <h2>Financial Snapshot</h2>
-        <div class="financial-grid">
-            <div class="financial-card">
-                <div class="financial-title">Q1 2026 Income Statement</div>
-                <div class="financial-row">
-                    <span class="financial-label">Total Revenue</span>
-                    <span class="financial-amount">$22.4B</span>
-                </div>
-                <div class="financial-row">
-                    <span class="financial-label">Gross Profit</span>
-                    <span class="financial-amount">$4.73B</span>
-                </div>
-                <div class="financial-row">
-                    <span class="financial-label">Operating Income</span>
-                    <span class="financial-amount">$0.90B</span>
-                </div>
-                <div class="financial-row">
-                    <span class="financial-label">Net Income (GAAP)</span>
-                    <span class="financial-amount">$0.48B</span>
-                </div>
-                <div class="financial-row">
-                    <span class="financial-label">Diluted EPS</span>
-                    <span class="financial-amount">$0.14</span>
-                </div>
-            </div>
-            <div class="financial-card">
-                <div class="financial-title">Balance Sheet (Q1 2026)</div>
-                <div class="financial-row">
-                    <span class="financial-label">Cash & Investments</span>
-                    <span class="financial-amount">$44.7B</span>
-                </div>
-                <div class="financial-row">
-                    <span class="financial-label">Total Debt</span>
-                    <span class="financial-amount">$9.2B</span>
-                </div>
-                <div class="financial-row">
-                    <span class="financial-label">Net Cash</span>
-                    <span class="financial-amount">$35.5B</span>
-                </div>
-                <div class="financial-row">
-                    <span class="financial-label">Equity</span>
-                    <span class="financial-amount">$84.8B</span>
-                </div>
-                <div class="financial-row">
-                    <span class="financial-label">Debt/Equity</span>
-                    <span class="financial-amount">10.6%</span>
-                </div>
-            </div>
-            <div class="financial-card">
-                <div class="financial-title">Key Guidance (2026E)</div>
-                <div class="financial-row">
-                    <span class="financial-label">NTM Revenue</span>
-                    <span class="financial-amount">$103.4B</span>
-                </div>
-                <div class="financial-row">
-                    <span class="financial-label">Rev Growth</span>
-                    <span class="financial-amount">+15%</span>
-                </div>
-                <div class="financial-row">
-                    <span class="financial-label">Capex Guidance</span>
-                    <span class="financial-amount">$25B+</span>
-                </div>
-                <div class="financial-row">
-                    <span class="financial-label">Consensus EPS</span>
-                    <span class="financial-amount">$1.37</span>
-                </div>
-                <div class="financial-row">
-                    <span class="financial-label">P/E (2026E)</span>
-                    <span class="financial-amount">315×</span>
-                </div>
-            </div>
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-n">08</span>
+            <span class="sec-t">Sources &amp; Verification</span>
+            <div class="sec-rule"></div>
         </div>
-    </div>
-</section>
-
-<!-- Valuation Model -->
-<section>
-    <div class="container">
-        <h2>3-Scenario Valuation Model (EV/NTM Revenue)</h2>
-        <p>Current Price: $432.33 | Market Cap: $1,530B | NTM Revenue: $103.4B | Net Cash: +$35.5B</p>
-        <div class="scenario-grid">
-            <div class="scenario-card">
-                <div class="scenario-title bear">BEAR</div>
-                <div class="scenario-line">
-                    <span class="scenario-label">NTM Revenue</span>
-                    <span class="scenario-amount">$103.4B</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label">Applied Multiple</span>
-                    <span class="scenario-amount">5.2×</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label scenario-arrow">→</span>
-                    <span class="scenario-label">Implied EV</span>
-                    <span class="scenario-amount">$537.7B</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label">Net Cash</span>
-                    <span class="scenario-amount">+$35.5B</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label scenario-arrow">→</span>
-                    <span class="scenario-label">Equity Value</span>
-                    <span class="scenario-amount">$573.2B</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label">Diluted Shares</span>
-                    <span class="scenario-amount">3,538M</span>
-                </div>
-                <div class="scenario-implied">
-                    <div class="scenario-line">
-                        <span class="scenario-label scenario-arrow">→</span>
-                        <span class="scenario-label">Price/Share</span>
-                        <span class="scenario-amount">$161.95</span>
-                    </div>
-                </div>
-                <div class="upside negative" id="bear-upside">
-                    ↓ -62.5% from $432.33
-                </div>
-                <p style="font-size: 11px; color: var(--text-tertiary); margin-top: 12px;">Multiple contraction scenario: competitive pressure, margin compression, robotaxi delays, $25B capex burden without returns.</p>
-            </div>
-            <div class="scenario-card">
-                <div class="scenario-title base">BASE</div>
-                <div class="scenario-line">
-                    <span class="scenario-label">NTM Revenue</span>
-                    <span class="scenario-amount">$103.4B</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label">Applied Multiple</span>
-                    <span class="scenario-amount">7.2×</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label scenario-arrow">→</span>
-                    <span class="scenario-label">Implied EV</span>
-                    <span class="scenario-amount">$744.5B</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label">Net Cash</span>
-                    <span class="scenario-amount">+$35.5B</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label scenario-arrow">→</span>
-                    <span class="scenario-label">Equity Value</span>
-                    <span class="scenario-amount">$779.9B</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label">Diluted Shares</span>
-                    <span class="scenario-amount">3,538M</span>
-                </div>
-                <div class="scenario-implied">
-                    <div class="scenario-line">
-                        <span class="scenario-label scenario-arrow">→</span>
-                        <span class="scenario-label">Price/Share</span>
-                        <span class="scenario-amount">$220.37</span>
-                    </div>
-                </div>
-                <div class="upside negative" id="base-upside">
-                    ↓ -49.0% from $432.33
-                </div>
-                <p style="font-size: 11px; color: var(--text-tertiary); margin-top: 12px;">Current trading multiple (~7.2× NTM Rev) — holds if robotaxi ramps slowly, energy/services grow 25%+ CAGR, margins stable 20%+.</p>
-            </div>
-            <div class="scenario-card">
-                <div class="scenario-title bull">BULL</div>
-                <div class="scenario-line">
-                    <span class="scenario-label">NTM Revenue</span>
-                    <span class="scenario-amount">$103.4B</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label">Applied Multiple</span>
-                    <span class="scenario-amount">10.2×</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label scenario-arrow">→</span>
-                    <span class="scenario-label">Implied EV</span>
-                    <span class="scenario-amount">$1,054.7B</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label">Net Cash</span>
-                    <span class="scenario-amount">+$35.5B</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label scenario-arrow">→</span>
-                    <span class="scenario-label">Equity Value</span>
-                    <span class="scenario-amount">$1,090.2B</span>
-                </div>
-                <div class="scenario-line">
-                    <span class="scenario-label">Diluted Shares</span>
-                    <span class="scenario-amount">3,538M</span>
-                </div>
-                <div class="scenario-implied">
-                    <div class="scenario-line">
-                        <span class="scenario-label scenario-arrow">→</span>
-                        <span class="scenario-label">Price/Share</span>
-                        <span class="scenario-amount">$308.25</span>
-                    </div>
-                </div>
-                <div class="upside positive" id="bull-upside">
-                    ↑ +28.7% from $432.33
-                </div>
-                <p style="font-size: 11px; color: var(--text-tertiary); margin-top: 12px;">Robotaxi inflection: 10+ metro rollout by YE2026, $10B+ ARR by 2027, Optimus production, energy 40%+ margins, 25%+ CAGR next 5yr.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Risk Matrix -->
-<section>
-    <div class="container">
-        <h2>Risk Matrix</h2>
-        <table class="risk-table">
-            <thead>
-                <tr>
-                    <th style="width: 25%;">Risk</th>
-                    <th style="width: 12%;">Severity</th>
-                    <th style="width: 63%;">Description</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td class="risk-title">Regulatory / Legal</td>
-                    <td><span class="severity-badge severity-high">HIGH</span></td>
-                    <td class="risk-desc">FSD "full self-driving" claims scrutinized by NHTSA, DOJ; regulatory approval timelines for robotaxi operations in new markets unpredictable. Potential liability if accidents occur. Chinese tariffs on EV imports may expand.</td>
-                </tr>
-                <tr>
-                    <td class="risk-title">Competitive Intensity</td>
-                    <td><span class="severity-badge severity-high">HIGH</span></td>
-                    <td class="risk-desc">BYD dominates EV market share globally; legacy OEMs (VW, Hyundai, GM) scale EV production. Waymo, Cruise (GM), Mobileye (Intel) compete on robotaxi. Low barriers to entry in energy storage. Price competition erodes margins.</td>
-                </tr>
-                <tr>
-                    <td class="risk-title">Valuation / Sentiment</td>
-                    <td><span class="severity-badge severity-high">HIGH</span></td>
-                    <td class="risk-desc">Trading at 315× 2026E P/E (vs 18× S&P 500). Extreme multiple contraction risk if robotaxi delays or profitability disappoints. Elon Musk execution risk, regulatory/personal issues.</td>
-                </tr>
-                <tr>
-                    <td class="risk-title">Capital Intensity</td>
-                    <td><span class="severity-badge severity-medium">MEDIUM</span></td>
-                    <td class="risk-desc">$25B+ 2026 capex guidance (25%+ of revenue) for new factories, AI/robotics R&D, battery scale. Must generate positive ROI; otherwise, risk of value destruction. Debt/equity at healthy 10.6% but rising capex could strain cash.</td>
-                </tr>
-                <tr>
-                    <td class="risk-title">Macro / Demand</td>
-                    <td><span class="severity-badge severity-medium">MEDIUM</span></td>
-                    <td class="risk-desc">EV adoption cyclical; consumer spending tied to interest rates, employment. Recession could reduce luxury vehicle demand. Fleet oversupply or pricing pressure could emerge if competition accelerates.</td>
-                </tr>
-                <tr>
-                    <td class="risk-title">Technology / Execution</td>
-                    <td><span class="severity-badge severity-medium">MEDIUM</span></td>
-                    <td class="risk-desc">Optimus humanoid robot and FSD Unsupervised still in early stages; commercialization timelines uncertain. Hardware liabilities (battery, motor defects). Software bugs in autonomous driving could trigger recalls.</td>
-                </tr>
-                <tr>
-                    <td class="risk-title">Supply Chain</td>
-                    <td><span class="severity-badge severity-low">LOW</span></td>
-                    <td class="risk-desc">Semiconductor availability improving; battery supply secured via internal production and contracts. Geopolitical risk (Taiwan, lithium supply) manageable with diversification. Current environment benign vs 2021–2023.</td>
-                </tr>
-                <tr>
-                    <td class="risk-title">Energy / ESG</td>
-                    <td><span class="severity-badge severity-low">LOW</span></td>
-                    <td class="risk-desc">Energy storage business benefits from grid decarbonization; policy tailwinds in US, EU. ESG profile strong (EV, renewable); minimal downside from ESG concerns. Positive regulatory environment long-term.</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-<!-- Recent Catalysts -->
-<section>
-    <div class="container">
-        <h2>Recent Catalysts & Timeline</h2>
-        <div class="catalyst-grid" style="--index: 1;">
-            <div class="catalyst-item">
-                <div class="catalyst-date">April 2026</div>
-                <div class="catalyst-title">FSD Approval in Netherlands</div>
-                <div class="catalyst-description">Tesla received regulatory approval to deploy Full Self-Driving (Supervised) in the Netherlands, marking European expansion of FSD. Demonstrates regulatory progress for autonomous driving beyond North America. Key to long-term revenue narrative.</div>
-            </div>
-            <div class="catalyst-item" style="--index: 2;">
-                <div class="catalyst-date">April 2026</div>
-                <div class="catalyst-title">Robotaxi Launch in Dallas & Houston</div>
-                <div class="catalyst-description">Tesla began unsupervised robotaxi rides in Dallas and Houston. CyberCab cost ~$22k vs Waymo's $50k+. Expansion to 10 metros by YE2026 targeted. Critical inflection for autonomous mobility revenue thesis.</div>
-            </div>
-            <div class="catalyst-item" style="--index: 3;">
-                <div class="catalyst-date">Q1 2026 (April 22)</div>
-                <div class="catalyst-title">Margin Recovery & Q1 Earnings Beat</div>
-                <div class="catalyst-description">Gross margin jumped to 21.1% vs 16.3% prior year. Q1 revenue $22.4B (+16% YoY). EPS $0.41 beat consensus. Margin recovery driven by manufacturing efficiency, input cost reductions, and one-time items. Shows path to 23%+ margins longer-term.</div>
-            </div>
-            <div class="catalyst-item" style="--index: 4;">
-                <div class="catalyst-date">Q1 2026 (April 22)</div>
-                <div class="catalyst-title">Capex Guidance Raised to $25B+</div>
-                <div class="catalyst-description">Tesla raised 2026 full-year capex guidance from $20B to $25B+ for new manufacturing, AI/robotics, battery production. Signal of confidence in long-term growth. Major near-term cash burn risk if ROI materialize slowly.</div>
-            </div>
-            <div class="catalyst-item" style="--index: 5;">
-                <div class="catalyst-date">H2 2026 (Forward)</div>
-                <div class="catalyst-title">Optimus Humanoid Production Line</div>
-                <div class="catalyst-description">Elon Musk claims Optimus could become Tesla's largest revenue line by 2030. Production line credibility demonstrated by mid-year. Commercial deployment scenarios (warehouse, home, manufacturing) to be tested. Speculative but narrative-critical.</div>
-            </div>
-            <div class="catalyst-item" style="--index: 6;">
-                <div class="catalyst-date">H2 2026 (Forward)</div>
-                <div class="catalyst-title">FSD Subscription & Monetization</div>
-                <div class="catalyst-description">FSD user base expanding; ARR compounding. Tesla targeting meaningful recurring revenue from FSD subscriptions. If FSD achieves $10B+ ARR by 2027, transforms valuation (software = higher multiples). Street watches this closely.</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Sources & Verification -->
-<section>
-    <div class="container">
-        <h2>Sources & Verification</h2>
-        <h3>Primary Source References</h3>
-        <div class="sources-list">
-            <div class="source-item">
-                <span class="source-number">[1]</span>
-                <span class="source-text">Tesla Q1 2026 10-Q Filing:</span>
-                <a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="source-url" target="_blank">SEC EDGAR (Form 10-Q, March 31, 2026)</a>
-            </div>
-            <div class="source-item">
-                <span class="source-number">[2]</span>
-                <span class="source-text">Tesla Q1 2026 Earnings Release & Call (April 22, 2026):</span>
-                <a href="https://ir.tesla.com/" class="source-url" target="_blank">Tesla Investor Relations</a>
-            </div>
-            <div class="source-item">
-                <span class="source-number">[3]</span>
-                <span class="source-text">Current Stock Price (May 27, 2026):</span>
-                <a href="https://finance.yahoo.com/quote/TSLA/" class="source-url" target="_blank">Yahoo Finance TSLA Quote</a>
-            </div>
-            <div class="source-item">
-                <span class="source-number">[4]</span>
-                <span class="source-text">Tesla Full Year 2025 10-K Filing:</span>
-                <a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026003952/tsla-20251231.htm" class="source-url" target="_blank">SEC EDGAR (Form 10-K, December 31, 2025)</a>
-            </div>
-            <div class="source-item">
-                <span class="source-number">[5]</span>
-                <span class="source-text">Street Consensus & Analyst Price Targets (May 2026):</span>
-                <a href="https://public.com/stocks/tsla/forecast-price-target" class="source-url" target="_blank">Public.com Analyst Consensus</a>
-            </div>
-            <div class="source-item">
-                <span class="source-number">[6]</span>
-                <span class="source-text">EV/Revenue Multiple & Valuation Comps:</span>
-                <a href="https://www.gurufocus.com/term/enterprise-value-to-revenue/TSLA" class="source-url" target="_blank">GuruFocus EV/Revenue</a>
-            </div>
+        <div class="src-stack">
+            <div class="src-item"><span class="src-n">[1]</span><span class="src-body">Tesla Q1 2026 10-Q — <a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="src-link" target="_blank">SEC EDGAR (Form 10-Q, March 31, 2026)</a></span></div>
+            <div class="src-item"><span class="src-n">[2]</span><span class="src-body">Tesla Q1 2026 Earnings Release &amp; Call (April 22, 2026) — <a href="https://ir.tesla.com/" class="src-link" target="_blank">Tesla Investor Relations</a></span></div>
+            <div class="src-item"><span class="src-n">[3]</span><span class="src-body">Current Stock Price (May 27, 2026) — <a href="https://finance.yahoo.com/quote/TSLA/" class="src-link" target="_blank">Yahoo Finance TSLA Quote</a></span></div>
+            <div class="src-item"><span class="src-n">[4]</span><span class="src-body">Tesla Full Year 2025 10-K — <a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026003952/tsla-20251231.htm" class="src-link" target="_blank">SEC EDGAR (Form 10-K, December 31, 2025)</a></span></div>
+            <div class="src-item"><span class="src-n">[5]</span><span class="src-body">Street Consensus &amp; Price Targets (May 2026) — <a href="https://public.com/stocks/tsla/forecast-price-target" class="src-link" target="_blank">Public.com Analyst Consensus</a></span></div>
+            <div class="src-item"><span class="src-n">[6]</span><span class="src-body">EV/Rev Calc: ($1,530B + $9.2B − $44.7B) / $103.4B = <strong style="color:var(--text)">14.46×</strong> — <a href="https://www.gurufocus.com/term/enterprise-value-to-revenue/TSLA" class="src-link" target="_blank">GuruFocus Reference</a></span></div>
         </div>
 
-        <h3>Verification Log</h3>
-        <table class="verification-table">
+        <table class="vfy-table">
             <thead>
                 <tr>
                     <th>Field</th>
                     <th>Value Used</th>
                     <th>Source</th>
                     <th>Period</th>
-                    <th style="width: 8%;">Verified</th>
+                    <th style="width:7%">OK</th>
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td class="verification-field">Total Revenue</td>
-                    <td class="verification-value">$22.4B</td>
-                    <td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="verification-source" target="_blank">[1] 10-Q</a></td>
-                    <td class="verification-period">Q1 FY2026</td>
-                    <td class="verification-check">✓</td>
-                </tr>
-                <tr>
-                    <td class="verification-field">Gross Margin</td>
-                    <td class="verification-value">21.1%</td>
-                    <td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="verification-source" target="_blank">[1] 10-Q</a></td>
-                    <td class="verification-period">Q1 FY2026</td>
-                    <td class="verification-check">✓</td>
-                </tr>
-                <tr>
-                    <td class="verification-field">Cash & Equivalents</td>
-                    <td class="verification-value">$44.7B</td>
-                    <td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="verification-source" target="_blank">[1] 10-Q</a></td>
-                    <td class="verification-period">Q1 FY2026</td>
-                    <td class="verification-check">✓</td>
-                </tr>
-                <tr>
-                    <td class="verification-field">Total Debt</td>
-                    <td class="verification-value">$9.2B</td>
-                    <td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="verification-source" target="_blank">[1] 10-Q</a></td>
-                    <td class="verification-period">Q1 FY2026</td>
-                    <td class="verification-check">✓</td>
-                </tr>
-                <tr>
-                    <td class="verification-field">Net Cash</td>
-                    <td class="verification-value">$35.5B</td>
-                    <td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="verification-source" target="_blank">[1] 10-Q</a></td>
-                    <td class="verification-period">Q1 FY2026</td>
-                    <td class="verification-check">✓</td>
-                </tr>
-                <tr>
-                    <td class="verification-field">Diluted Shares Outstanding</td>
-                    <td class="verification-value">3,538M</td>
-                    <td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="verification-source" target="_blank">[1] 10-Q</a></td>
-                    <td class="verification-period">Q1 FY2026</td>
-                    <td class="verification-check">✓</td>
-                </tr>
-                <tr>
-                    <td class="verification-field">Vehicle Deliveries</td>
-                    <td class="verification-value">358,023</td>
-                    <td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="verification-source" target="_blank">[1] 10-Q</a></td>
-                    <td class="verification-period">Q1 FY2026</td>
-                    <td class="verification-check">✓</td>
-                </tr>
-                <tr>
-                    <td class="verification-field">Energy Deployed</td>
-                    <td class="verification-value">8.8 GWh</td>
-                    <td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="verification-source" target="_blank">[1] 10-Q</a></td>
-                    <td class="verification-period">Q1 FY2026</td>
-                    <td class="verification-check">✓</td>
-                </tr>
-                <tr>
-                    <td class="verification-field">Current Stock Price</td>
-                    <td class="verification-value">$432.33</td>
-                    <td><a href="https://finance.yahoo.com/quote/TSLA/" class="verification-source" target="_blank">[3] Yahoo Finance</a></td>
-                    <td class="verification-period">May 27, 2026</td>
-                    <td class="verification-check">✓</td>
-                </tr>
-                <tr>
-                    <td class="verification-field">Market Cap</td>
-                    <td class="verification-value">$1,530B</td>
-                    <td><a href="https://finance.yahoo.com/quote/TSLA/" class="verification-source" target="_blank">[3] Yahoo Finance</a></td>
-                    <td class="verification-period">May 27, 2026</td>
-                    <td class="verification-check">✓</td>
-                </tr>
-                <tr>
-                    <td class="verification-field">NTM Revenue Consensus</td>
-                    <td class="verification-value">$103.4B</td>
-                    <td><a href="https://public.com/stocks/tsla/forecast-price-target" class="verification-source" target="_blank">[5] Consensus</a></td>
-                    <td class="verification-period">2026E</td>
-                    <td class="verification-check">✓</td>
-                </tr>
-                <tr>
-                    <td class="verification-field">EV/NTM Revenue</td>
-                    <td class="verification-value">7.2×</td>
-                    <td>Calculated: ($1,530B + $9.2B - $44.7B) / $103.4B</td>
-                    <td class="verification-period">As of May 27, 2026</td>
-                    <td class="verification-check">✓</td>
-                </tr>
+                <tr><td class="vf">Total Revenue</td><td class="vv">$22.4B</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="vl" target="_blank">[1] 10-Q</a></td><td class="vp">Q1 FY2026</td><td class="vchk">✓</td></tr>
+                <tr><td class="vf">Gross Margin</td><td class="vv">21.1%</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="vl" target="_blank">[1] 10-Q</a></td><td class="vp">Q1 FY2026</td><td class="vchk">✓</td></tr>
+                <tr><td class="vf">Cash &amp; Investments</td><td class="vv">$44.7B</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="vl" target="_blank">[1] 10-Q</a></td><td class="vp">Q1 FY2026</td><td class="vchk">✓</td></tr>
+                <tr><td class="vf">Total Debt</td><td class="vv">$9.2B</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="vl" target="_blank">[1] 10-Q</a></td><td class="vp">Q1 FY2026</td><td class="vchk">✓</td></tr>
+                <tr><td class="vf">Net Cash</td><td class="vv">$35.5B</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="vl" target="_blank">[1] 10-Q</a></td><td class="vp">Q1 FY2026</td><td class="vchk">✓</td></tr>
+                <tr><td class="vf">Diluted Shares</td><td class="vv">3,538M</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="vl" target="_blank">[1] 10-Q</a></td><td class="vp">Q1 FY2026</td><td class="vchk">✓</td></tr>
+                <tr><td class="vf">Vehicle Deliveries</td><td class="vv">358,023</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="vl" target="_blank">[1] 10-Q</a></td><td class="vp">Q1 FY2026</td><td class="vchk">✓</td></tr>
+                <tr><td class="vf">Energy Deployed</td><td class="vv">8.8 GWh</td><td><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026026673/tsla-20260331.htm" class="vl" target="_blank">[1] 10-Q</a></td><td class="vp">Q1 FY2026</td><td class="vchk">✓</td></tr>
+                <tr><td class="vf">Stock Price</td><td class="vv">$432.33</td><td><a href="https://finance.yahoo.com/quote/TSLA/" class="vl" target="_blank">[3] Yahoo</a></td><td class="vp">May 27, 2026</td><td class="vchk">✓</td></tr>
+                <tr><td class="vf">Market Cap</td><td class="vv">$1,530B</td><td><a href="https://finance.yahoo.com/quote/TSLA/" class="vl" target="_blank">[3] Yahoo</a></td><td class="vp">May 27, 2026</td><td class="vchk">✓</td></tr>
+                <tr><td class="vf">NTM Revenue</td><td class="vv">$103.4B</td><td><a href="https://public.com/stocks/tsla/forecast-price-target" class="vl" target="_blank">[5] Consensus</a></td><td class="vp">2026E</td><td class="vchk">✓</td></tr>
+                <tr><td class="vf">EV/NTM Revenue</td><td class="vv">14.5×</td><td>Calc: ($1,530B + $9.2B − $44.7B) / $103.4B</td><td class="vp">May 27, 2026</td><td class="vchk">✓</td></tr>
             </tbody>
         </table>
-
-        <p style="margin-top: 32px; font-size: 12px; color: var(--text-tertiary);">
-            <strong>Report Generated:</strong> May 27, 2026 | <strong>Data as of:</strong> Q1 2026 SEC Filing (March 31, 2026) + Live Price Feed | <strong>Disclaimer:</strong> This research is for informational purposes only and does not constitute investment advice. All numbers verified against primary SEC filings and Yahoo Finance. Valuation scenarios are illustrative; actual outcomes may differ materially.
+        <p style="margin-top:22px;font-size:11px;color:var(--dim);line-height:1.7;font-family:var(--mono);">
+            Report: May 27, 2026 · Data: Q1 2026 SEC 10-Q (March 31, 2026) + Live market data · Disclaimer: For informational purposes only. Not investment advice. Valuation scenarios are illustrative; actual results may differ materially.
         </p>
     </div>
 </section>
 
-<!-- Footer -->
+<!-- ═══════ FOOTER ════════════════════════════════════════════════════════ -->
 <footer>
-    <p>Tesla (TSLA) Equity Research | Q1 2026 Analysis | colinormsby.github.io/tsla.html</p>
-    <p>Data sourced from SEC EDGAR, Yahoo Finance, Tesla Investor Relations | Last Updated May 27, 2026</p>
+    <div class="foot-inner">
+        <div class="foot-brand">
+            <div class="foot-ticker">TSLA</div>
+            <div class="foot-text">Tesla, Inc. · Equity Research · Q1 2026</div>
+        </div>
+        <div class="foot-disc">Data from SEC EDGAR, Yahoo Finance, Tesla IR. Last updated May 27, 2026.</div>
+    </div>
 </footer>
 
 <script>
-    // Live stock price fetcher with proxy fallback
-    const PROXIES = [
-        url => `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
-        url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-        url => `https://corsproxy.io/?${encodeURIComponent(url)}`
+/* ═══════════════════════════════════════════════════════════════════════════
+   ANIMATED WAVE BACKGROUND — sinusoidal flowing lines like sunnypatel.net
+════════════════════════════════════════════════════════════════════════════ */
+(function() {
+    const canvas = document.getElementById('waveCanvas');
+    const ctx    = canvas.getContext('2d');
+    let W, H, t = 0;
+
+    function resize() {
+        W = canvas.width  = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Line configs: [yBase fraction, amplitude, frequency, speed, opacity, color, lineWidth]
+    const lines = [
+        { y: 0.18, amp: 60,  freq: 0.0055, spd: 0.0007, op: 0.18, col: '255,31,58',  lw: 1.2 },
+        { y: 0.30, amp: 45,  freq: 0.006,  spd: 0.0005, op: 0.10, col: '255,80,120', lw: 0.8 },
+        { y: 0.45, amp: 80,  freq: 0.004,  spd: 0.0009, op: 0.07, col: '255,31,58',  lw: 1.5 },
+        { y: 0.58, amp: 35,  freq: 0.008,  spd: 0.0006, op: 0.12, col: '120,40,255', lw: 0.8 },
+        { y: 0.68, amp: 55,  freq: 0.005,  spd: 0.0008, op: 0.08, col: '255,31,58',  lw: 1.0 },
+        { y: 0.80, amp: 70,  freq: 0.0045, spd: 0.0004, op: 0.15, col: '200,20,50',  lw: 1.3 },
+        { y: 0.92, amp: 30,  freq: 0.009,  spd: 0.001,  op: 0.06, col: '255,60,90',  lw: 0.7 },
+        // Extra subtle deep lines
+        { y: 0.12, amp: 25,  freq: 0.012,  spd: 0.0012, op: 0.05, col: '255,31,58',  lw: 0.6 },
+        { y: 0.36, amp: 90,  freq: 0.003,  spd: 0.0003, op: 0.06, col: '160,20,200', lw: 2.0 },
+        { y: 0.75, amp: 40,  freq: 0.007,  spd: 0.0007, op: 0.08, col: '255,31,58',  lw: 0.9 },
     ];
 
-    async function fetchPrice() {
-        const ticker = 'TSLA';
-        const yahoo = `https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1m&range=1d`;
+    function drawLine(l, time) {
+        ctx.beginPath();
+        ctx.lineWidth = l.lw;
+        ctx.strokeStyle = `rgba(${l.col},${l.op})`;
 
-        for (const proxy of PROXIES) {
-            try {
-                const res = await fetch(proxy(yahoo));
-                if (!res.ok) continue;
+        const steps = Math.ceil(W / 4);
+        for (let i = 0; i <= steps; i++) {
+            const x = (i / steps) * W;
+            const y = l.y * H
+                    + Math.sin(x * l.freq + time * l.spd * 1000) * l.amp
+                    + Math.sin(x * l.freq * 1.7 + time * l.spd * 800 + 1.2) * (l.amp * 0.35);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+    }
 
-                const json = await res.json();
-                const raw = json?.contents ? JSON.parse(json.contents) : json;
-                const meta = raw?.chart?.result?.[0]?.meta;
+    function animate(ts) {
+        t = ts;
+        ctx.clearRect(0, 0, W, H);
 
-                if (meta?.regularMarketPrice) {
-                    updatePrice(meta.regularMarketPrice, meta.regularMarketChange, meta.regularMarketChangePercent);
-                    return;
+        // Deep radial glow at top-left — like sunnypatel purple orb
+        const g1 = ctx.createRadialGradient(W * 0.12, H * 0.15, 0, W * 0.12, H * 0.15, W * 0.38);
+        g1.addColorStop(0, 'rgba(255,31,58,0.06)');
+        g1.addColorStop(1, 'rgba(255,31,58,0)');
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle indigo orb center-right
+        const g2 = ctx.createRadialGradient(W * 0.78, H * 0.5, 0, W * 0.78, H * 0.5, W * 0.3);
+        g2.addColorStop(0, 'rgba(100,20,255,0.04)');
+        g2.addColorStop(1, 'rgba(100,20,255,0)');
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, W, H);
+
+        lines.forEach(l => drawLine(l, t));
+        requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FORECAST CHART
+════════════════════════════════════════════════════════════════════════════ */
+(function() {
+    const HIST = 4;
+    const labels  = ['2022', '2023', '2024', '2025', '2026E', '2027E', '2028E'];
+    const revenue = [81.5, 96.8, 97.7, 89.2, 103.4, 120.0, 148.0];
+    const grossMg = [25.6, 18.2, 17.0, 18.5,  21.1,  22.5,  25.0];
+
+    const dividerPlugin = {
+        id: 'projDivider',
+        afterDraw(chart) {
+            const { ctx, scales: { x, y } } = chart;
+            const xLeft  = x.getPixelForValue(HIST - 1);
+            const xRight = x.getPixelForValue(HIST);
+            const xLine  = (xLeft + xRight) / 2;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 5]);
+            ctx.beginPath();
+            ctx.moveTo(xLine, y.top);
+            ctx.lineTo(xLine, y.bottom);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = 'rgba(255,255,255,0.15)';
+            ctx.font = '9px JetBrains Mono, monospace';
+            ctx.fillText('PROJECTED →', xLine + 6, y.top + 14);
+            ctx.restore();
+        }
+    };
+
+    const c = document.getElementById('forecastChart').getContext('2d');
+    new Chart(c, {
+        data: {
+            labels,
+            datasets: [
+                {
+                    type: 'bar',
+                    label: 'Revenue ($B)',
+                    data: revenue,
+                    backgroundColor: revenue.map((_, i) =>
+                        i < HIST ? 'rgba(255,31,58,0.72)' : 'rgba(255,31,58,0.18)'),
+                    borderColor: revenue.map((_, i) =>
+                        i < HIST ? '#ff1f3a' : 'rgba(255,31,58,0.45)'),
+                    borderWidth: 1,
+                    borderRadius: 5,
+                    yAxisID: 'y',
+                    order: 2,
+                },
+                {
+                    type: 'line',
+                    label: 'Gross Margin (%)',
+                    data: grossMg,
+                    borderColor: '#00d46a',
+                    backgroundColor: 'rgba(0,212,106,0.04)',
+                    pointBackgroundColor: grossMg.map((_, i) => i < HIST ? '#00d46a' : 'transparent'),
+                    pointBorderColor: '#00d46a',
+                    pointRadius: 5,
+                    pointBorderWidth: 2,
+                    tension: 0.4,
+                    yAxisID: 'y1',
+                    order: 1,
                 }
-            } catch {}
-        }
-
-        // If all proxies fail, mark as delayed
-        markDelayed();
-    }
-
-    function updatePrice(price, change, changePct) {
-        const current = price.toFixed(2);
-        const pct = (changePct || 0).toFixed(2);
-        const sign = change >= 0 ? '+' : '';
-
-        document.getElementById('nav-price').textContent = '$' + current;
-        document.getElementById('nav-pct').textContent = sign + pct + '%';
-
-        const changeEl = document.getElementById('nav-change');
-        if (change >= 0) {
-            changeEl.classList.remove('negative');
-            changeEl.classList.add('positive');
-        } else {
-            changeEl.classList.remove('positive');
-            changeEl.classList.add('negative');
-        }
-
-        // Update scenario upsides dynamically
-        const currentPrice = parseFloat(current);
-        updateScenariosUpside(currentPrice);
-
-        // Keep live dot active
-        document.getElementById('live-dot').classList.add('active');
-        document.getElementById('live-status').textContent = 'LIVE';
-    }
-
-    function updateScenariosUpside(currentPrice) {
-        const scenarios = [
-            { id: 'bear-upside', implied: 161.95 },
-            { id: 'base-upside', implied: 220.37 },
-            { id: 'bull-upside', implied: 308.25 }
-        ];
-
-        scenarios.forEach(s => {
-            const upside = ((s.implied - currentPrice) / currentPrice * 100).toFixed(1);
-            const el = document.getElementById(s.id);
-            const sign = upside >= 0 ? '↑ +' : '↓ ';
-            el.textContent = sign + Math.abs(upside) + '% from $' + currentPrice.toFixed(2);
-
-            if (upside >= 0) {
-                el.classList.remove('negative');
-                el.classList.add('positive');
-            } else {
-                el.classList.remove('positive');
-                el.classList.add('negative');
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#0c0c22',
+                    borderColor: 'rgba(255,255,255,0.1)',
+                    borderWidth: 1,
+                    titleColor: '#f0f0f8',
+                    bodyColor: '#7878a0',
+                    padding: 14,
+                    titleFont: { family: "'JetBrains Mono', monospace", size: 12, weight: '700' },
+                    bodyFont:  { family: "'JetBrains Mono', monospace", size: 11 },
+                    callbacks: {
+                        afterTitle: items => '  ' + (items[0].dataIndex >= HIST ? 'PROJECTED ↓' : 'HISTORICAL ↓'),
+                        label: item => {
+                            if (item.dataset.label === 'Revenue ($B)')
+                                return `  Revenue:      $${item.parsed.y}B`;
+                            return `  Gross Margin: ${item.parsed.y}%`;
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
+                    border: { display: false },
+                    ticks: {
+                        color: ctx => ctx.index >= HIST ? '#40405a' : '#7878a0',
+                        font: { family: "'JetBrains Mono', monospace", size: 11 }
+                    }
+                },
+                y: {
+                    position: 'left',
+                    grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
+                    border: { display: false },
+                    ticks: {
+                        color: '#40405a',
+                        font: { family: "'JetBrains Mono', monospace", size: 10 },
+                        callback: v => '$' + v + 'B'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Revenue ($B)',
+                        color: '#40405a',
+                        font: { size: 10, family: "'JetBrains Mono', monospace" }
+                    },
+                    max: 175
+                },
+                y1: {
+                    position: 'right',
+                    grid: { drawOnChartArea: false, drawBorder: false },
+                    border: { display: false },
+                    ticks: {
+                        color: '#00d46a',
+                        font: { family: "'JetBrains Mono', monospace", size: 10 },
+                        callback: v => v + '%'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Gross Margin',
+                        color: '#00d46a',
+                        font: { size: 10, family: "'JetBrains Mono', monospace" }
+                    },
+                    min: 0, max: 35
+                }
             }
-        });
+        },
+        plugins: [dividerPlugin]
+    });
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LIVE PRICE FEED
+════════════════════════════════════════════════════════════════════════════ */
+const SCENARIOS = [
+    { implied: 302.29, priceId: 'bear-price', deltaId: 'bear-delta', type: 'bear' },
+    { implied: 433.80, priceId: 'base-price', deltaId: 'base-delta', type: 'base' },
+    { implied: 652.98, priceId: 'bull-price', deltaId: 'bull-delta', type: 'bull' },
+];
+
+const PROXIES = [
+    u => `https://api.allorigins.win/get?url=${encodeURIComponent(u)}`,
+    u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+    u => `https://corsproxy.io/?${encodeURIComponent(u)}`,
+];
+
+async function fetchPrice() {
+    const url = 'https://query1.finance.yahoo.com/v8/finance/chart/TSLA?interval=1m&range=1d';
+    for (const proxy of PROXIES) {
+        try {
+            const res = await fetch(proxy(url));
+            if (!res.ok) continue;
+            const json = await res.json();
+            const raw  = json?.contents ? JSON.parse(json.contents) : json;
+            const meta = raw?.chart?.result?.[0]?.meta;
+            if (meta?.regularMarketPrice) {
+                onPrice(meta.regularMarketPrice, meta.regularMarketChange, meta.regularMarketChangePercent);
+                return;
+            }
+        } catch {}
     }
+    onDelayed();
+}
 
-    function markDelayed() {
-        document.getElementById('live-dot').classList.remove('active');
-        document.getElementById('live-status').textContent = 'DELAYED';
-    }
+function onPrice(price, change, pctChange) {
+    const p   = price.toFixed(2);
+    const pct = (pctChange || 0).toFixed(2);
+    const pos = change >= 0;
 
-    // Fetch on page load
-    fetchPrice();
+    document.getElementById('nav-price').textContent = '$' + p;
+    const chgEl = document.getElementById('nav-chg');
+    chgEl.textContent = (pos ? '+' : '') + pct + '%';
+    chgEl.className = pos ? 'up' : 'dn';
+    document.getElementById('ldot').className = 'live-dot';
+    document.getElementById('ltxt').textContent = 'LIVE';
 
-    // Fetch every 60 seconds
-    setInterval(fetchPrice, 60000);
+    SCENARIOS.forEach(s => {
+        const pDelta = ((s.implied - price) / price * 100);
+        const dEl = document.getElementById(s.deltaId);
+        if (s.type === 'base') {
+            dEl.textContent = '≈ Fair value at current multiple';
+            dEl.className = 'sc-delta flat';
+        } else {
+            const up   = pDelta >= 0;
+            const sign = up ? '↑ +' : '↓ −';
+            dEl.textContent = sign + Math.abs(pDelta).toFixed(1) + '% from $' + Math.round(price);
+            dEl.className = 'sc-delta ' + (up ? 'pos' : 'neg');
+        }
+    });
+}
+
+function onDelayed() {
+    document.getElementById('ldot').className = 'live-dot off';
+    document.getElementById('ltxt').textContent = 'DELAYED';
+}
+
+fetchPrice();
+setTimeout(fetchPrice, 60000);
 </script>
-
 </body>
 </html>
