@@ -10,7 +10,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Colin Ormsby | Financial Analyst</title>
+  <title>Colin Ormsby | Product Management &amp; Product Planning</title>
+  <meta name="description" content="Colin Ormsby — finance and operations professional targeting product management, product planning, go-to-market, and operations roles at startups and commercial space companies. Based in Santa Monica, CA." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
   <style>
@@ -37,6 +38,7 @@
     }
 
     html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 88px; }
     body {
       font-family: 'DM Sans', sans-serif;
       background: var(--bg);
@@ -59,7 +61,7 @@
       color: var(--text); text-decoration: none;
     }
     .nav-logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; }
     .nav-links a {
       color: var(--text); text-decoration: none;
       font-size: 0.78rem; font-weight: 600;
@@ -261,6 +263,87 @@
     .hcard h4 { font-size: 0.86rem; font-weight: 700; margin-bottom: 0.25rem; }
     .hcard p  { font-size: 0.77rem; color: var(--muted); line-height: 1.5; }
 
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg2); padding: 6rem 5%; }
+    .project-card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+      overflow: hidden;
+    }
+    .project-head {
+      padding: 1.75rem 2rem 1.25rem;
+      border-bottom: 2px solid var(--bg2);
+    }
+    .project-kicker {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+      margin-bottom: 0.55rem;
+    }
+    .project-status {
+      display: inline-flex; align-items: center;
+      background: var(--bg); border: 2px solid var(--black);
+      border-radius: 8px; padding: 0.2rem 0.65rem;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .project-status.live { background: var(--accent); color: #fff; border-color: var(--black); }
+    .project-status.prelaunch { background: var(--gold); color: var(--black); }
+    .project-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: 2px; line-height: 0.95;
+      margin-bottom: 0.35rem;
+    }
+    .project-role { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .project-stack { font-size: 0.8rem; color: var(--muted); }
+    .project-body { padding: 1.5rem 2rem 1.75rem; }
+    .project-body p { color: var(--muted); font-size: 0.93rem; line-height: 1.8; margin-bottom: 1rem; }
+    .project-label {
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin: 0.4rem 0 0.7rem;
+    }
+    .project-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .project-gallery.three { grid-template-columns: 1fr 1fr 1fr; }
+    .shot {
+      margin: 0;
+      border: var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+      box-shadow: 3px 3px 0 var(--black);
+    }
+    .shot.wide { grid-column: 1 / -1; }
+    .shot { display: flex; flex-direction: column; }
+    .shot img { width: 100%; height: auto; display: block; }
+    .shot figcaption {
+      padding: 0.65rem 0.8rem 0.75rem;
+      font-size: 0.75rem; color: var(--muted); line-height: 1.45;
+      border-top: 2px solid var(--bg2);
+      background: var(--card);
+      flex: 1;
+    }
+    .research-links {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      margin-top: 1.1rem;
+    }
+    .research-links a {
+      background: var(--bg); color: var(--text);
+      border: 2px solid var(--black); border-radius: 8px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none;
+    }
+    .research-links a:hover { color: var(--accent); }
+
     /* ── EXPERIENCE ── */
     #experience { background: var(--bg); padding: 6rem 5%; }
     .tl-item {
@@ -396,9 +479,9 @@
     }
 
     /* ── CONTACT ── */
-    #contact { background: var(--black); padding: 6rem 5%; }
+    #contact { background: var(--black); padding: 6rem 5%; min-height: 100dvh; scroll-margin-top: 73px; }
     #contact .section-heading { color: #fff; }
-    .contact-sub { color: rgba(255,255,255,0.45); margin-bottom: 3rem; font-size: 0.93rem; }
+    .contact-sub { color: rgba(255,255,255,0.72); margin-bottom: 3rem; font-size: 0.93rem; }
     .contact-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2.5rem; align-items: start; }
     .contact-info-card {
       background: var(--card); border: var(--border);
@@ -431,39 +514,12 @@
       border-radius: var(--radius); padding: 2rem;
       box-shadow: var(--shadow);
     }
-    .cform { display: flex; flex-direction: column; gap: 1rem; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
-    .form-group label {
-      font-size: 0.7rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+    .contact-form-wrap h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: 3px;
+      margin-bottom: 0.5rem; color: var(--text);
     }
-    .form-group input, .form-group textarea {
-      background: var(--bg); border: 2px solid var(--black);
-      color: var(--text); padding: 0.7rem 0.9rem; border-radius: 8px;
-      font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
-      outline: none;
-      transition: border-color 180ms ease, box-shadow 180ms ease;
-    }
-    .form-group input::placeholder, .form-group textarea::placeholder { color: #aaa; }
-    .form-group input:focus, .form-group textarea:focus {
-      border-color: var(--accent); box-shadow: 3px 3px 0 var(--accent);
-    }
-    .form-group textarea { resize: vertical; min-height: 110px; }
-    .form-submit {
-      background: var(--accent); color: #fff;
-      border: var(--border); border-radius: 10px;
-      padding: 0.85rem; font-weight: 700;
-      font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
-      cursor: pointer; font-family: 'DM Sans', sans-serif;
-      box-shadow: 4px 4px 0 var(--black);
-      transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
-      width: 100%;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .form-submit:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--black); }
-    }
-    .form-submit:active { transform: scale(0.97); box-shadow: 3px 3px 0 var(--black); }
+    .contact-form-wrap > p { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.5rem; line-height: 1.7; }
 
     /* ── FOOTER ── */
     footer {
@@ -490,13 +546,24 @@
       .skills-grid    { grid-template-columns: repeat(3, 1fr); }
       .int-card       { flex: 0 0 270px; height: 340px; }
       .contact-grid   { grid-template-columns: 1fr; }
-      .form-row       { grid-template-columns: 1fr; }
-      nav .nav-links  { display: none; }
+      .project-gallery, .project-gallery.three { grid-template-columns: 1fr; }
+      .project-head, .project-body { padding-left: 1.25rem; padding-right: 1.25rem; }
+      section[id] { scroll-margin-top: 104px; }
+      #contact { scroll-margin-top: 96px; }
+      #hero { padding-top: 8.2rem; }
+      nav { flex-wrap: wrap; gap: 0.45rem 0.8rem; padding-top: 0.7rem; padding-bottom: 0.65rem; }
+      nav .nav-ctas { display: none; }
+      nav .nav-links  {
+        display: flex; flex-wrap: nowrap; justify-content: space-between;
+        gap: 0.35rem; width: 100%; order: 3;
+      }
+      .nav-links a { font-size: 0.68rem; letter-spacing: 0.04em; }
       .hero-btns      { margin-top: 1.5rem; }
     }
     @media (max-width: 500px) {
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
       .int-card    { flex: 0 0 240px; height: 300px; }
+      .highlights-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -506,19 +573,17 @@
   <a class="nav-logo" href="#hero">Colin <span>Ormsby</span></a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-ctas">
-    <a class="nav-cta-li" href="https://www.linkedin.com/in/colin-ormsby" target="_blank">
+    <a class="nav-cta-li" href="https://www.linkedin.com/in/colin-ormsby" target="_blank" rel="noopener noreferrer">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
       LinkedIn
     </a>
-    <a class="nav-cta" href="Colin_Ormsby_Resume.pdf" download>
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Resume
-    </a>
+    <a class="nav-cta" href="#projects">Product Work</a>
   </div>
 </nav>
 
@@ -528,7 +593,7 @@
     <div class="hero-card">
       <div class="hero-card-top">
         <div class="hero-hello">Hello.</div>
-        <div class="hero-role-tag">Financial Analyst</div>
+        <div class="hero-role-tag">Product · Finance</div>
       </div>
       <div class="hero-card-body">
         <div class="hero-photo-wrap">
@@ -536,18 +601,15 @@
         </div>
         <div class="hero-text">
           <h1>COLIN<br /><span>ORMSBY</span></h1>
-          <p class="hero-tagline">Finance expertise at Honda Aircraft &amp; American Honda — turning complex data into clear, confident decisions.</p>
+          <p class="hero-tagline">Senior Accountant at American Honda Motor Co. in Torrance, CA. Based in Santa Monica. Targeting product management, product planning, go-to-market, and operations roles at startups and commercial space companies.</p>
         </div>
       </div>
     </div>
     <div class="hero-btns">
-      <a class="btn btn-primary" href="#contact">Get in Touch</a>
+      <a class="btn btn-primary" href="#projects">View Product Work</a>
       <a class="btn btn-white" href="#experience">View Experience</a>
-      <a class="btn btn-white" href="Colin_Ormsby_Resume.pdf" download>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Resume
-      </a>
-      <a class="btn btn-white" href="https://www.linkedin.com/in/colin-ormsby" target="_blank">LinkedIn ↗</a>
+      <a class="btn btn-white" href="#contact">Get in Touch</a>
+      <a class="btn btn-white" href="https://www.linkedin.com/in/colin-ormsby" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </div>
   </div>
 </section>
@@ -559,9 +621,9 @@
     <div class="about-grid">
       <div class="card reveal">
         <div class="card-body about-text">
-          <p>I'm a <strong>Financial Analyst</strong> based in Greensboro, NC, currently at Honda Aircraft Company. My career has taken me across multiple divisions of Honda — from automotive trade policy in Ohio to new model budgeting in Alabama — and internationally to Singapore.</p>
-          <p>I specialize in <strong>FP&amp;A, variance analysis, month-end close, and financial reporting</strong>. I bring a mix of GAAP rigor, strong SAP expertise, and a growing toolkit in data visualization through Tableau and Power BI.</p>
-          <p>I'm actively expanding my skill set in <strong>SQL and data analytics</strong>, focusing on the intersection of finance, strategy, and automation.</p>
+          <p>Finance and operations professional bridging quantitative decision modeling with hands-on product ownership. By day, I work in corporate finance and accounting as a <strong>Senior Accountant at American Honda Motor Co.</strong> in Torrance, CA (previously aerospace FP&amp;A, trade/tariff scenario modeling, and new-model vehicle capital budgeting).</p>
+          <p>Outside of work, I steer multi-agent AI product teams to develop a consumer hardware product from CAD through supplier research and operate a print-on-demand e-commerce storefront—alongside publishing independent equity research on commercial space and defense companies.</p>
+          <p>Based in <strong>Santa Monica, CA</strong>, I am targeting <strong>product management, product planning, go-to-market, and operations</strong> roles at startups and commercial space companies.</p>
           <div class="about-facts">
             <div class="fact">
               <div class="fact-icon">
@@ -573,20 +635,26 @@
               <div class="fact-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               </div>
-              Greensboro, North Carolina
+              Santa Monica, California
             </div>
             <div class="fact">
               <div class="fact-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
               </div>
-              cqorms@gmail.com
+              Senior Accountant, American Honda Motor Co. — Torrance, CA
             </div>
             <div class="fact">
               <div class="fact-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
               </div>
-              Currently expanding into SQL &amp; data analytics
+              Targeting PM, product planning, GTM, and operations roles
             </div>
+          </div>
+          <div class="research-links">
+            <a href="spacex.html">SpaceX research</a>
+            <a href="rocketlab.html">Rocket Lab research</a>
+            <a href="anduril.html">Anduril research</a>
+            <a href="tsla.html">Tesla research</a>
           </div>
         </div>
       </div>
@@ -598,32 +666,124 @@
               <path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>
             </svg>
           </div>
-          <h4>Aviation Finance</h4>
-          <p>Variance analysis and Program revenue expansion exploration at Honda Aircraft Company.</p>
+          <h4>Product Ownership</h4>
+          <p>Founder and product owner for ORME, steering a multi-agent AI team from CAD through pre-launch go-to-market drafts.</p>
         </div>
         <div class="hcard reveal">
           <div class="hcard-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           </div>
-          <h4>Global Trade</h4>
-          <p>Led financial reporting for new tariffs at American Honda during shifting global trade policy.</p>
+          <h4>E-Commerce Ops</h4>
+          <p>Founder and product owner of HeadlinePrintShop, a live Etsy print-on-demand historical poster storefront.</p>
         </div>
         <div class="hcard reveal">
           <div class="hcard-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
           </div>
-          <h4>Budgeting &amp; FP&amp;A</h4>
-          <p>Prepared new model budgets and presented variance analysis to upper management monthly.</p>
+          <h4>Finance &amp; FP&amp;A</h4>
+          <p>Corporate finance and accounting, including aerospace FP&amp;A, trade/tariff modeling, and new-model vehicle capital budgeting.</p>
         </div>
         <div class="hcard reveal">
           <div class="hcard-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><rect x="2" y="2" width="20" height="20" rx="4"/></svg>
           </div>
-          <h4>Automation &amp; AI</h4>
-          <p>Leverages automation and AI prompting to enhance reporting efficiency and insights.</p>
+          <h4>Space &amp; Defense Research</h4>
+          <p>Independent equity research on commercial space and defense companies, published on this site.</p>
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="max-w">
+    <div class="section-heading dark reveal">PRODUCT WORK</div>
+    <p class="section-intro reveal">Founder and product-owner work: steering AI agents on a pre-launch hardware product, and operating a live print-on-demand storefront.</p>
+
+    <article class="project-card reveal" id="orme">
+      <div class="project-head">
+        <div class="project-kicker">
+          <span class="project-status prelaunch">Pre-launch hardware</span>
+        </div>
+        <h3 class="project-title">ORME <span style="color:var(--muted);font-size:0.55em;letter-spacing:1px;">formerly SPIRA One</span></h3>
+        <div class="project-role">Founder &amp; Product Owner (Pre-Launch Hardware Venture)</div>
+        <div class="project-stack">Multi-Agent AI Product Team (Grok Bot + Claude), Parametric CAD (OpenCascade/Python), SLA Prototyping (JLC3DP), Static Web / Automated QA</div>
+      </div>
+      <div class="project-body">
+        <div class="project-label">The problem</div>
+        <p>Developing a 26 oz all-metal, single-wall stainless steel shaker bottle engineered with a seamless body, one-piece formed crown, and hinged edge-lift flip lid with an integrated scoop option.</p>
+        <div class="project-label">Role</div>
+        <p>I built and steer a 3-agent AI product team on Grok Bot—Strategy Lead, Product Engineer, and Marketer (paused after drafting pre-launch assets)—across roadmap planning, parametric CAD iteration, manufacturing research, and pre-launch go-to-market preparation.</p>
+        <div class="project-label">What was built &amp; current status</div>
+        <ul class="tl-bullets">
+          <li><strong>Hardware Prototyping (6 CAD Revisions &amp; 3 Paid SLA Rounds):</strong> Iterated through 6 CAD revisions (RevD, RevE, RevF candidates, RevG, RevH, RevH v2 Edge-Lift) and three paid SLA resin prototype rounds via JLC3DP (RevE and RevG physically printed and tested; 10-part RevH v2 batch in production). Resolved SLA thin-wall manufacturing constraints (≥0.85–0.90 mm minimum walls across all 9 revised lid/insert parts and 0.000 mm³ overlap across 93 angles / 0–258° hinge sweep, verified in CAD).</li>
+          <li><strong>Manufacturing Research (Pre-Outreach):</strong> Screened 277+ potential body manufacturers across 25 countries to a top 10 and compiled an unsent RFQ package shortlisting 17 U.S. and China metal-forming and lid OEMs under strict seamless, no-weld process requirements.</li>
+          <li><strong>Pre-Launch Go-to-Market Drafts:</strong> Built an unpublished v5 waitlist landing page (passing 49/49 automated browser, copy, and pricing checks), set planned $40 base / $60 with-scoop pricing, and prepared unsent drafts for a 5-email pre-order sequence, 10 short-form video scripts, and a launch-week calendar targeting spring 2027 pre-orders.</li>
+        </ul>
+        <div class="project-gallery">
+          <figure class="shot wide">
+            <img src="images/orme-cad-closed-open.jpg" alt="RevH v2 edge-lift lid assembly — isometric closed and 258° open CAD comparison" />
+            <figcaption>RevH v2 edge-lift lid assembly — isometric closed and 258° open CAD comparison</figcaption>
+          </figure>
+          <figure class="shot wide">
+            <img src="images/orme-cad-hinge-section.jpg" alt="Variant A hinge sweep cross-section verifying 0.000 mm³ clearance overlap in CAD" />
+            <figcaption>Variant A hinge sweep cross-section verifying 0.000 mm³ clearance overlap in CAD</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="images/orme-landing-v5-hero.jpg" alt="Pre-launch waitlist landing page hero (unpublished v5, concept renders labeled)" />
+            <figcaption>Pre-launch waitlist landing page hero (unpublished v5, concept renders labeled)</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="images/orme-landing-v5-specs.jpg" alt="Product specifications and $40/$60 pricing overview on unpublished v5 landing page" />
+            <figcaption>Product specifications &amp; $40/$60 pricing overview on unpublished v5 landing page</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card reveal" id="headlineprintshop">
+      <div class="project-head">
+        <div class="project-kicker">
+          <span class="project-status live">Live Etsy brand</span>
+        </div>
+        <h3 class="project-title">HeadlinePrintShop</h3>
+        <div class="project-role">Founder &amp; Product Owner (Live Etsy E-Commerce Brand)</div>
+        <div class="project-stack">Etsy, Gelato Print-on-Demand, Python Demand Modeling &amp; QC Pipeline, Grok Bot Automation Routines</div>
+      </div>
+      <div class="project-body">
+        <div class="project-label">The problem</div>
+        <p>Built and operate a print-on-demand e-commerce brand selling archival-style historical front-page posters on Etsy.</p>
+        <div class="project-label">Role</div>
+        <p>Using an AI-orchestrated product and operations workflow, I run data-driven topic selection, automated print quality control, and weekday fulfillment monitoring.</p>
+        <div class="project-label">What was built &amp; current status</div>
+        <ul class="tl-bullets">
+          <li><strong>Catalog &amp; Traction:</strong> Scaled to 90 active Etsy listings across 95 original poster designs (~180 size variants), generating 32 customer orders over a 30-day window (Nov 30 – Dec 29, 2026; 26 delivered, remainder in transit or production via Gelato).</li>
+          <li><strong>Demand Modeling &amp; Automated QC:</strong> Built a Wikipedia pageview demand model backtested against Etsy views and favorites, paired with buyer persona and SEO keyword research, tiered pricing ($29.99 / $44.99 unframed; ~$86 framed), and an automated print-QC script checking resolution, dimensions, color profile, file size, and listing copy limits.</li>
+          <li><strong>Operations Automation:</strong> Configured scheduled Grok Bot routines for weekday carrier tracking, fulfillment exception triage, and automated replies to routine buyer messages (shipping/sizing/status) while escalating refunds, cases, and policy exceptions for human approval.</li>
+        </ul>
+        <div class="project-gallery">
+          <figure class="shot wide">
+            <img src="images/headline-poster-batch-preview.jpg" alt="Multi-poster layout sheet (Nos. 93–95) generated through the automated print-QC pipeline" />
+            <figcaption>Multi-poster layout sheet (Nos. 93–95) generated through the automated print-QC pipeline</figcaption>
+          </figure>
+        </div>
+        <div class="project-gallery three">
+          <figure class="shot">
+            <img src="images/headline-mockup-split-rock-18x24.jpg" alt="18×24 living-room mockup — Split Rock Lighthouse (1910)" />
+            <figcaption>18×24 living-room mockup — Split Rock Lighthouse (1910)</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="images/headline-mockup-monitor-merrimack-18x24.jpg" alt="18×24 living-room mockup — Monitor vs. Merrimack (1862)" />
+            <figcaption>18×24 living-room mockup — Monitor vs. Merrimack (1862)</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="images/headline-mockup-sultana-18x24.jpg" alt="18×24 living-room mockup — Sultana Disaster (1865)" />
+            <figcaption>18×24 living-room mockup — Sultana Disaster (1865)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -631,12 +791,18 @@
 <section id="experience">
   <div class="max-w">
     <div class="section-heading dark reveal">EXPERIENCE</div>
-    <p class="section-intro reveal">A drive for learning across aviation, automotive, and trade sectors.</p>
+    <p class="section-intro reveal">Corporate finance and accounting across Honda, with earlier audit support in Singapore.</p>
+
+    <div class="tl-item reveal">
+      <div class="tl-company">American Honda Motor Co.</div>
+      <div class="tl-role">Senior Accountant</div>
+      <div class="tl-meta">Torrance, CA &nbsp;·&nbsp; Aug 2026 – Present</div>
+    </div>
 
     <div class="tl-item reveal">
       <div class="tl-company">Honda Aircraft Company</div>
       <div class="tl-role">Financial Analyst</div>
-      <div class="tl-meta">Greensboro, NC &nbsp;·&nbsp; Dec 2025 – Present</div>
+      <div class="tl-meta">Greensboro, NC &nbsp;·&nbsp; Dec 2025 – 2026</div>
       <ul class="tl-bullets">
         <li>Performed month-end close including journal entries, accruals, and GL reconciliations in compliance with GAAP.</li>
         <li>Conducting variance analysis on aircraft performance and maintenance data to explain planned vs. actual discrepancies for sales transactions and program completions.</li>
@@ -685,7 +851,7 @@
 <section id="skills">
   <div class="max-w">
     <div class="section-heading dark reveal">SKILLS &amp; TOOLS</div>
-    <p class="section-intro reveal">Finance expertise meets modern data tools — and always expanding.</p>
+    <p class="section-intro reveal">Finance systems and reporting tools, plus the data and automation work behind product and operations projects.</p>
     <div class="skills-grid">
 
       <!-- SAP: dark card, bold wordmark -->
@@ -842,18 +1008,12 @@
 <section id="contact">
   <div class="max-w">
     <div class="section-heading reveal">LET'S TALK</div>
-    <p class="contact-sub reveal">Finance, collaboration, or just to connect — feel free to reach out.</p>
+    <p class="contact-sub reveal">Product management, product planning, go-to-market, operations, or collaboration — reach out on LinkedIn.</p>
     <div class="contact-grid">
       <div class="contact-info-card reveal">
         <h3>GET IN TOUCH</h3>
-        <p>Happy to connect with fellow finance professionals, collaborators, and curious minds.</p>
-        <a class="clink" href="mailto:cqorms@gmail.com">
-          <div class="cl-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </div>
-          cqorms@gmail.com
-        </a>
-        <a class="clink" href="https://www.linkedin.com/in/colin-ormsby" target="_blank">
+        <p>Open to product management, product planning, go-to-market, and operations conversations at startups and commercial space companies. LinkedIn is the public contact path.</p>
+        <a class="clink" href="https://www.linkedin.com/in/colin-ormsby" target="_blank" rel="noopener noreferrer">
           <div class="cl-icon">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
           </div>
@@ -861,15 +1021,9 @@
         </a>
       </div>
       <div class="contact-form-wrap reveal">
-        <form class="cform" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-          <div class="form-row">
-            <div class="form-group"><label for="name">Your Name</label><input type="text" id="name" name="name" placeholder="Jane Smith" required /></div>
-            <div class="form-group"><label for="email">Your Email</label><input type="email" id="email" name="email" placeholder="jane@company.com" required /></div>
-          </div>
-          <div class="form-group"><label for="subject">Subject</label><input type="text" id="subject" name="subject" placeholder="Finance / Collaboration" /></div>
-          <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell me what you have in mind..."></textarea></div>
-          <button type="submit" class="form-submit">Send Message →</button>
-        </form>
+        <h3>CONNECT</h3>
+        <p>The public contact path is LinkedIn. Use it for product management, product planning, go-to-market, operations, or collaboration.</p>
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/colin-ormsby" target="_blank" rel="noopener noreferrer">Open LinkedIn ↗</a>
       </div>
     </div>
   </div>
@@ -915,7 +1069,7 @@
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       /* Find siblings inside the nearest grid/section to stagger */
-      const container = entry.target.closest('.skills-grid, .highlights-grid, .about-grid, .contact-grid, section')
+      const container = entry.target.closest('.skills-grid, .highlights-grid, .about-grid, .contact-grid, .project-gallery, section')
         || entry.target.parentElement;
       const pending = [...container.querySelectorAll('.reveal:not(.visible)')];
       const idx = pending.indexOf(entry.target);
@@ -936,17 +1090,6 @@
     navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : ''; });
   }, { passive: true });
 
-  /* ── FORM FALLBACK ── */
-  document.querySelector('.cform').addEventListener('submit', function(e) {
-    if (this.action.includes('YOUR_FORM_ID')) {
-      e.preventDefault();
-      const name    = document.getElementById('name').value;
-      const subject = document.getElementById('subject').value || 'Message from your website';
-      const message = document.getElementById('message').value;
-      window.location.href = 'mailto:cqorms@gmail.com?subject=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent('Hi Colin,\n\n' + message + '\n\n— ' + name);
-    }
-  });
 </script>
 </body>
 </html>
