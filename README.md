@@ -25,3 +25,4 @@ Place it as the **first child of `<head>`**, before any other tags.
 | File | Description |
 |------|-------------|
 | `index.html` | Main portfolio / landing page |
+| `images/` | Product-work screenshots and CAD / poster images |
