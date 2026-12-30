@@ -481,7 +481,7 @@
     /* ── CONTACT ── */
     #contact { background: var(--black); padding: 6rem 5%; }
     #contact .section-heading { color: #fff; }
-    .contact-sub { color: rgba(255,255,255,0.45); margin-bottom: 3rem; font-size: 0.93rem; }
+    .contact-sub { color: rgba(255,255,255,0.72); margin-bottom: 3rem; font-size: 0.93rem; }
     .contact-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2.5rem; align-items: start; }
     .contact-info-card {
       background: var(--card); border: var(--border);
@@ -514,39 +514,12 @@
       border-radius: var(--radius); padding: 2rem;
       box-shadow: var(--shadow);
     }
-    .cform { display: flex; flex-direction: column; gap: 1rem; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
-    .form-group label {
-      font-size: 0.7rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+    .contact-form-wrap h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: 3px;
+      margin-bottom: 0.5rem; color: var(--text);
     }
-    .form-group input, .form-group textarea {
-      background: var(--bg); border: 2px solid var(--black);
-      color: var(--text); padding: 0.7rem 0.9rem; border-radius: 8px;
-      font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
-      outline: none;
-      transition: border-color 180ms ease, box-shadow 180ms ease;
-    }
-    .form-group input::placeholder, .form-group textarea::placeholder { color: #aaa; }
-    .form-group input:focus, .form-group textarea:focus {
-      border-color: var(--accent); box-shadow: 3px 3px 0 var(--accent);
-    }
-    .form-group textarea { resize: vertical; min-height: 110px; }
-    .form-submit {
-      background: var(--accent); color: #fff;
-      border: var(--border); border-radius: 10px;
-      padding: 0.85rem; font-weight: 700;
-      font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
-      cursor: pointer; font-family: 'DM Sans', sans-serif;
-      box-shadow: 4px 4px 0 var(--black);
-      transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
-      width: 100%;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .form-submit:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--black); }
-    }
-    .form-submit:active { transform: scale(0.97); box-shadow: 3px 3px 0 var(--black); }
+    .contact-form-wrap > p { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.5rem; line-height: 1.7; }
 
     /* ── FOOTER ── */
     footer {
@@ -573,19 +546,17 @@
       .skills-grid    { grid-template-columns: repeat(3, 1fr); }
       .int-card       { flex: 0 0 270px; height: 340px; }
       .contact-grid   { grid-template-columns: 1fr; }
-      .form-row       { grid-template-columns: 1fr; }
       .project-gallery, .project-gallery.three { grid-template-columns: 1fr; }
       .project-head, .project-body { padding-left: 1.25rem; padding-right: 1.25rem; }
-      section[id] { scroll-margin-top: 118px; }
-      #hero { padding-top: 8.5rem; }
-      nav { flex-wrap: wrap; gap: 0.55rem 0.8rem; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+      section[id] { scroll-margin-top: 104px; }
+      #hero { padding-top: 8.2rem; }
+      nav { flex-wrap: wrap; gap: 0.45rem 0.8rem; padding-top: 0.7rem; padding-bottom: 0.65rem; }
       nav .nav-ctas { display: none; }
       nav .nav-links  {
-        display: flex; flex-wrap: nowrap; gap: 0.9rem;
-        width: 100%; order: 3; overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 0.15rem;
+        display: flex; flex-wrap: nowrap; justify-content: space-between;
+        gap: 0.35rem; width: 100%; order: 3;
       }
+      .nav-links a { font-size: 0.68rem; letter-spacing: 0.04em; }
       .hero-btns      { margin-top: 1.5rem; }
     }
     @media (max-width: 500px) {
@@ -1049,15 +1020,9 @@
         </a>
       </div>
       <div class="contact-form-wrap reveal">
-        <form class="cform" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-          <div class="form-row">
-            <div class="form-group"><label for="name">Your Name</label><input type="text" id="name" name="name" placeholder="Jane Smith" required /></div>
-            <div class="form-group"><label for="email">Your Email</label><input type="email" id="email" name="email" placeholder="jane@company.com" required /></div>
-          </div>
-          <div class="form-group"><label for="subject">Subject</label><input type="text" id="subject" name="subject" placeholder="Product / Collaboration" /></div>
-          <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell me what you have in mind..."></textarea></div>
-          <button type="submit" class="form-submit">Continue on LinkedIn →</button>
-        </form>
+        <h3>CONNECT</h3>
+        <p>The public contact path is LinkedIn. Use it for product management, product planning, go-to-market, operations, or collaboration.</p>
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/colin-ormsby" target="_blank" rel="noopener noreferrer">Open LinkedIn ↗</a>
       </div>
     </div>
   </div>
@@ -1124,13 +1089,6 @@
     navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : ''; });
   }, { passive: true });
 
-  /* ── FORM FALLBACK ── */
-  document.querySelector('.cform').addEventListener('submit', function(e) {
-    if (this.action.includes('YOUR_FORM_ID')) {
-      e.preventDefault();
-      window.open('https://www.linkedin.com/in/colin-ormsby', '_blank', 'noopener,noreferrer');
-    }
-  });
 </script>
 </body>
 </html>
